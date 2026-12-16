@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Forhad SQL Playground</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364e;--muted:#9aabc2;--text:#edf4ff;--blue:#4f8cff;--green:#32c98a;--red:#ff6b75}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2d);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{padding:18px 16px 12px;max-width:1000px;margin:auto}h1{font-size:22px;margin:0 0 5px}header p{color:var(--muted);margin:0;font-size:13px}
+main{max-width:1000px;margin:auto;padding:8px 14px 36px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 8px 30px #0002}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tag{font-size:11px;border:1px solid #315b50;color:#7ce0b5;background:#14372f;padding:5px 9px;border-radius:20px}
+textarea{width:100%;min-height:190px;resize:vertical;background:#08111f;color:#d8e8ff;border:1px solid #2b405f;border-radius:12px;padding:14px;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none;margin-top:12px}
+textarea:focus{border-color:var(--blue)}button,select{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#1b2a42;color:var(--text);font-weight:600;cursor:pointer}button.primary{background:var(--blue);border-color:var(--blue);color:white}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hint{color:var(--muted);font-size:12px;line-height:1.6;margin:10px 0 0}
+#status{font-size:13px;margin-top:12px;padding:10px;border-radius:10px;background:#1b2a42;color:#cbd9eb}#status.ok{color:#8de6bd;background:#123328}#status.err{color:#ff9da4;background:#3b2028}
+.tablewrap{overflow:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:9px 11px;border:1px solid var(--line);text-align:left}th{background:#1b2a42;color:#bcd4fa}pre{white-space:pre-wrap;word-break:break-word;background:#08111f;padding:12px;border-radius:10px;color:#cbd9eb;font-size:12px}
+details{color:var(--muted);font-size:13px}summary{cursor:pointer;color:#cbd9eb;font-weight:600}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ Forhad SQL Playground</h1>
+  <p>HSC ICT Chapter 6 · SQL লিখো, Run করো, Output দেখো</p>
+</header>
+<main>
+  <section class="card">
+    <div class="top"><strong>SQL Editor</strong><span class="tag" id="engine">Database loading…</span></div>
+    <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off">CREATE TABLE STUDENT_RESULT(
+  ROLL INT PRIMARY KEY NOT NULL,
+  NAME TEXT(50) NOT NULL,
+  GPA FLOAT NOT NULL,
+  POSITION INT NOT NULL
+);
+
+INSERT INTO STUDENT_RESULT(ROLL, NAME, GPA, POSITION) VALUES
+(101, 'RAFI', 5.00, 1),
+(102, 'SAFI', 4.00, 2),
+(103, 'NAFI', 4.50, 3),
+(104, 'JAFI', 3.50, 4),
+(105, 'QAFI', 3.00, 5);
+
+SELECT * FROM STUDENT_RESULT;</textarea>
+    <div class="actions">
+      <button class="primary" id="run" disabled>▶ RUN QUERY</button>
+      <button id="clear">Clear editor</button>
+      <button id="sample">Load example</button>
+      <button id="reset">Reset database</button>
+    </div>
+    <p class="hint">একাধিক SQL command একসঙ্গে চালানো যাবে। প্রতিটি command-এর শেষে ; দাও। SELECT করলে নিচে টেবিল দেখাবে। Database এই browser-এ সংরক্ষিত থাকবে।</p>
+    <div id="status">SQL engine প্রস্তুত হচ্ছে… প্রথমবার ইন্টারনেট লাগবে।</div>
+  </section>
+  <section class="card">
+    <div class="top"><strong>Output</strong><span class="small" id="count"></span></div>
+    <div id="output" class="small">এখানে Query-এর ফলাফল দেখা যাবে।</div>
+  </section>
+  <section class="card">
+    <strong>Quick SQL reference</strong>
+    <details style="margin-top:12px">
+      <summary>কিছু উদাহরণ</summary>
+      <pre>SELECT * FROM STUDENT_RESULT;
+
+SELECT NAME, GPA FROM STUDENT_RESULT;
+
+SELECT * FROM STUDENT_RESULT WHERE GPA > 4.00;
+
+UPDATE STUDENT_RESULT SET GPA = 4.80 WHERE ROLL = 102;
+
+DELETE FROM STUDENT_RESULT WHERE ROLL = 105;</pre>
+      <p>নতুন করে টেবিল বানাতে চাইলে আগে Reset database চাপো, অথবা আলাদা টেবিলের নাম ব্যবহার করো।</p>
+    </details>
+  </section>
+  <footer>Forhad SQL Playground · Practice tool for learning SQL</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let db=null;
+const STORE='forhad_sql_playground_db_v1';
+const starter=$('sql').value;
+function setStatus(msg,type=''){ $('status').textContent=msg; $('status').className=type; }
+function showResults(results){
+  const out=$('output'); out.innerHTML=''; let total=0;
+  if(!results.length){out.textContent='Command executed successfully. (কোনো result table নেই)';$('count').textContent='Success';return;}
+  results.forEach((r,i)=>{
+    const wrap=document.createElement('div');wrap.className='tablewrap';
+    const table=document.createElement('table');const thead=document.createElement('thead');const tr=document.createElement('tr');
+    r.columns.forEach(c=>{const th=document.createElement('th');th.textContent=c;tr.appendChild(th)});thead.appendChild(tr);table.appendChild(thead);
+    const tbody=document.createElement('tbody');
+    r.values.forEach(row=>{const rr=document.createElement('tr');row.forEach(v=>{const td=document.createElement('td');td.textContent=v===null?'NULL':String(v);rr.appendChild(td)});tbody.appendChild(rr)});
+    table.appendChild(tbody);wrap.appendChild(table);out.appendChild(wrap);total+=r.values.length;
+  });
+  $('count').textContent=total+' row(s) returned';
+}
+async function init(){
+ try{
+  if(!window.initSqlJs) throw new Error('SQL library load হয়নি। ইন্টারনেট সংযোগ দেখে পেজটি refresh করো।');
+  const SQL=await initSqlJs({locateFile:file=>'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+file});
+  const saved=localStorage.getItem(STORE);
+  if(saved){try{db=new SQL.Database(new Uint8Array(JSON.parse(saved)))}catch(e){db=new SQL.Database()}}
+  else db=new SQL.Database();
+  $('engine').textContent='SQLite engine ready';$('run').disabled=false;
+  setStatus('Ready! তোমার SQL Query লিখে RUN QUERY চাপো।','ok');
+ }catch(e){$('engine').textContent='Not connected';setStatus(e.message,'err')}
+}
+function save(){if(db)localStorage.setItem(STORE,JSON.stringify(Array.from(db.export())))}
+$('run').addEventListener('click',()=>{
+ if(!db)return;
+ const query=$('sql').value.trim();if(!query){setStatus('আগে SQL Query লেখো।','err');return}
+ try{
+  const results=db.exec(query);save();showResults(results);
+  setStatus('Query সফলভাবে execute হয়েছে।','ok');
+ }catch(e){setStatus('SQL Error: '+e.message,'err');$('output').textContent='Query-তে ভুল আছে। Error message দেখে ঠিক করো।';$('count').textContent='Failed'}
+});
+$('clear').onclick=()=>{$('sql').value='';$('sql').focus()};
+$('sample').onclick=()=>{$('sql').value=starter};
+$('reset').onclick=()=>{
+ if(!confirm('Database-এর সব table ও data মুছে নতুন করে শুরু করবে?'))return;
+ if(window.SQLConstructor){};
+ if(db){db.close();db=null}
+ localStorage.removeItem(STORE);
+ location.reload();
+};
+$('sql').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')$('run').click()});
+init();
+</script>
+</body>
+</html>
