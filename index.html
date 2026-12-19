@@ -36,9 +36,9 @@ nav{display:flex;gap:7px;overflow:auto;padding:8px 0 15px}nav button{white-space
 <div class="panel"><div class="panel-head"><div class="panel-title">SQL Editor</div><span class="pill" id="engineBadge">Connecting…</span></div>
 <textarea class="editor" id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="SQL editor"></textarea>
 <div class="toolbar"><button class="primary" id="runBtn" disabled>▶ Run Query</button><button id="loadBtn">↻ Load Patient Example</button><button id="clearBtn">Clear Editor</button></div>
-<div class="toolbar"><button class="small" id="resetBtn">Reset Database</button><button class="small" id="copyBtn">Copy SQL</button><button class="small" id="historyBtn">Query History</button><span class="tiny" style="align-self:center">Shortcut: Ctrl + Enter</span></div>
+<div class="toolbar"><button class="small" id="resetBtn">Reset Database</button><button class="small" id="copyBtn">Copy SQL</button><button class="small" id="historyBtn">Query History</button><span class="tiny" style="align-self:center">Shortcut: Ctrl / ⌘ + Enter</span></div>
 <p class="hint">একাধিক SQL command একসঙ্গে চালাতে পারো। প্রতিটি command-এর শেষে <code>;</code> দাও। নিজের transaction command (BEGIN/COMMIT/ROLLBACK) এই Playground-এর batch editor-এ ব্যবহার করা যাবে না।</p><div class="status" id="status" role="status">SQL Engine প্রস্তুত হচ্ছে… প্রথমবার Internet connection প্রয়োজন।</div></div>
-<div class="panel"><div class="panel-head"><div class="panel-title">Query Output</div><span class="pill" id="resultCount">No results yet</span></div><div id="output" class="output-empty">তোমার Query-এর ফলাফল এখানে দেখা যাবে।</div><div id="historyPanel" hidden style="margin-top:14px"><div class="panel-head"><strong class="tiny">Recent Queries</strong><button class="small" id="clearHistoryBtn">Clear History</button></div><div id="historyList" class="table-list"></div></div></div>
+<div class="panel"><div class="panel-head"><div class="panel-title">Query Output</div><span class="pill" id="resultCount">No results yet</span></div><div id="output" class="output-empty" aria-live="polite">তোমার Query-এর ফলাফল এখানে দেখা যাবে।</div><div id="historyPanel" hidden style="margin-top:14px"><div class="panel-head"><strong class="tiny">Recent Queries</strong><button class="small" id="clearHistoryBtn">Clear History</button></div><div id="historyList" class="table-list"></div></div></div>
 </div><aside>
 <div class="panel"><div class="panel-head"><div class="panel-title">Workspace Overview</div><span class="pill ready">Browser DB</span></div><div class="stats"><div class="stat"><span>Engine</span><b id="engineStat">—</b></div><div class="stat"><span>Rows returned</span><b id="rowStat">0</b></div></div><p class="hint">তোমার Database এই browser-এ থাকে। অন্য device-এ নিজে থেকে sync হয় না।</p></div>
 <div class="panel"><div class="panel-title">Quick Actions</div><div class="quick-list"><button class="quick" data-snippet="select">SELECT <span>টেবিলের তথ্য দেখা</span></button><button class="quick" data-snippet="where">WHERE <span>শর্ত অনুযায়ী তথ্য খোঁজা</span></button><button class="quick" data-snippet="sort">ORDER BY <span>তথ্য সাজানো</span></button><button class="quick" data-snippet="update">UPDATE <span>তথ্য পরিবর্তন</span></button><button class="quick" data-snippet="delete">DELETE <span>নির্বাচিত তথ্য মুছে ফেলা</span></button></div></div>
@@ -115,18 +115,51 @@ async function init(){
  try{
   if(!window.initSqlJs)throw new Error('SQL library load হয়নি। Internet connection দেখে refresh করো।');
   SQL=await initSqlJs({locateFile:f=>'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+f});
-  let saved=null,old=null;try{saved=localStorage.getItem(STORE);old=localStorage.getItem(OLD_STORE);}catch(e){throw new Error('Browser storage access পাওয়া যায়নি। Browser settings পরীক্ষা করো।');}
-  let migrated=false,warning='';
-  if(saved){try{db=new SQL.Database(new Uint8Array(JSON.parse(saved)));}catch(e){db=new SQL.Database();warning='আগের v2 Database পড়া যায়নি; নতুন Database শুরু হয়েছে।';}}
-  else if(old){try{db=new SQL.Database(new Uint8Array(JSON.parse(old)));migrated=true;}catch(e){db=new SQL.Database();warning='পুরোনো Database পড়া যায়নি; নতুন Database শুরু হয়েছে।';}}
-  else db=new SQL.Database();
-  $('engineBadge').textContent='SQLite Ready';$('engineBadge').classList.add('ready');$('engineStat').textContent='Ready';$('heroEngine').textContent='●';$('runBtn').disabled=false;
+  let saved=null,old=null;
+  try{saved=localStorage.getItem(STORE);old=localStorage.getItem(OLD_STORE);}
+  catch(e){throw new Error('Browser storage access পাওয়া যায়নি। Browser settings পরীক্ষা করো।');}
+
+  let migrated=false,freshDatabase=false,warning='';
+  if(saved){
+   try{db=new SQL.Database(new Uint8Array(JSON.parse(saved)));}
+   catch(e){db=new SQL.Database();warning='আগের v2 Database পড়া যায়নি; নতুন Database শুরু হয়েছে।';}
+  }else if(old){
+   try{db=new SQL.Database(new Uint8Array(JSON.parse(old)));migrated=true;}
+   catch(e){db=new SQL.Database();freshDatabase=true;warning='পুরোনো Database পড়া যায়নি; নতুন Database শুরু হয়েছে।';}
+  }else{
+   db=new SQL.Database();
+   freshDatabase=true;
+  }
+
+  $('engineBadge').textContent='SQLite Ready';
+  $('engineBadge').classList.add('ready');
+  $('engineStat').textContent='Ready';
+  $('heroEngine').textContent='●';
+  $('runBtn').disabled=false;
+
+  if(freshDatabase){
+   try{
+    const initialResults=db.exec(patientSQL);
+    showResults(initialResults);
+    if(!saveDatabase())warning=warning||'Sample Database তৈরি হয়েছে, কিন্তু browser storage-এ save হয়নি।';
+   }catch(e){
+    warning=warning||'Sample Database তৈরি করা যায়নি: '+e.message;
+   }
+  }else if(migrated){
+   if(!saveDatabase())warning='পুরোনো Database load হয়েছে, কিন্তু নতুন storage-এ save হয়নি।';
+  }
+
   refreshTableList();
-  if(warning){status(warning,'warn');}
-  else if(migrated){if(saveDatabase())status('পুরোনো v1 Database সফলভাবে v2-তে migrate ও save হয়েছে।','ok');else status('পুরোনো Database load হয়েছে, কিন্তু নতুন storage-এ save হয়নি। Refresh করার আগে backup রাখো।','warn');}
-  else if(!saved){if(!saveDatabase())status('Database চালু হয়েছে, কিন্তু browser storage-এ save করা যায়নি।','warn');else status('Ready! SQL লিখে Run Query চাপো।','ok');}
+  if(warning)status(warning,'warn');
+  else if(migrated)status('পুরোনো v1 Database সফলভাবে v2-তে migrate ও save হয়েছে।','ok');
+  else if(freshDatabase)status('Ready! Patient sample Database তৈরি হয়েছে। SQL লিখে Run Query চাপো।','ok');
   else status('Ready! SQL লিখে Run Query চাপো।','ok');
- }catch(e){$('engineBadge').textContent='Engine Offline';$('engineStat').textContent='Offline';$('heroEngine').textContent='○';status(e.message,'err');}
+ }catch(e){
+  $('engineBadge').textContent='Engine Offline';
+  $('engineStat').textContent='Offline';
+  $('heroEngine').textContent='○';
+  status(e.message,'err');
+ }
 }
 function loadSQL(code){$('sql').value=code;showPage('playground');$('sql').focus();status('Query Editor-এ লোড হয়েছে। Run Query চাপলে execute হবে।','ok');}
 function showPage(page){document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));}
@@ -137,7 +170,7 @@ function renderMCQ(){const item=mcqs[mcqIndex],host=$('mcqArea');host.replaceChi
 function showMCQScore(){const host=$('mcqArea');host.replaceChildren();const done=document.createElement('div');done.className='mcq';const h=document.createElement('h3');h.textContent='Practice complete!';const p=document.createElement('p');const percent=Math.round(mcqScore/mcqs.length*100);p.textContent=`তোমার স্কোর: ${mcqScore} / ${mcqs.length} (${percent}%)`;done.append(h,p);if(mcqWrong.length){const title=document.createElement('h4');title.textContent='যে প্রশ্নগুলো আবার Practice করবে';done.append(title);mcqWrong.forEach(w=>{const item=document.createElement('div');item.className='feedback';item.textContent=`${w.question} তোমার উত্তর: ${w.chosen} · সঠিক উত্তর: ${w.correct} · ${w.why}`;done.append(item);});}const again=document.createElement('button');again.className='primary';again.textContent='Try Again';again.onclick=()=>{mcqIndex=0;mcqScore=0;mcqWrong=[];renderMCQ();};done.append(again);host.append(done);$('mcqProgress').textContent='Completed';}
 document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 $('runBtn').addEventListener('click',runQuery);$('loadBtn').addEventListener('click',()=>loadSQL(patientSQL));$('clearBtn').addEventListener('click',()=>{$('sql').value='';$('sql').focus();status('Editor পরিষ্কার করা হয়েছে।');});$('copyBtn').addEventListener('click',()=>copyText($('sql').value,$('copyBtn')));
-$('resetBtn').addEventListener('click',()=>{if(!confirm('এই browser-এর v1 ও v2 Database-এর সব Table ও Data মুছে ফেলবে। এগোবে?'))return;try{if(db)db.close();db=null;localStorage.removeItem(STORE);localStorage.removeItem(OLD_STORE);location.reload();}catch(e){status('Reset করা যায়নি: '+e.message,'err');}});
+$('resetBtn').addEventListener('click',()=>{if(!confirm('এই browser-এর সব SQL Table ও Data স্থায়ীভাবে মুছে যাবে। এগোবে?'))return;try{if(db)db.close();db=null;localStorage.removeItem(STORE);localStorage.removeItem(OLD_STORE);location.reload();}catch(e){status('Reset করা যায়নি: '+e.message,'err');}});
 $('refreshTables').addEventListener('click',refreshTableList);$('tableSearch').addEventListener('input',refreshTableList);$('historyBtn').addEventListener('click',()=>{$('historyPanel').hidden=!$('historyPanel').hidden;renderHistory();});$('clearHistoryBtn').addEventListener('click',()=>{queryHistory=[];try{localStorage.removeItem(HISTORY_KEY);}catch(e){}renderHistory();});
 document.querySelectorAll('[data-snippet]').forEach(b=>b.addEventListener('click',()=>loadSQL(snippets[b.dataset.snippet])));
 $('themeBtn').addEventListener('click',()=>{const light=document.documentElement.classList.toggle('light');try{localStorage.setItem(THEME,light?'light':'dark');}catch(e){}$('themeBtn').textContent=light?'🌙':'☀️';});
