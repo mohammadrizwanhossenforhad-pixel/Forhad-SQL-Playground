@@ -1,32 +1,27 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Forhad SQL Playground — HSC ICT and Advanced SQL practice in your browser.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
 <title>Forhad SQL Playground</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364e;--muted:#9aabc2;--text:#edf4ff;--blue:#4f8cff;--green:#32c98a;--red:#ff6b75}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2d);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-header{padding:18px 16px 12px;max-width:1000px;margin:auto}h1{font-size:22px;margin:0 0 5px}header p{color:var(--muted);margin:0;font-size:13px}
-main{max-width:1000px;margin:auto;padding:8px 14px 36px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 8px 30px #0002}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tag{font-size:11px;border:1px solid #315b50;color:#7ce0b5;background:#14372f;padding:5px 9px;border-radius:20px}
-textarea{width:100%;min-height:190px;resize:vertical;background:#08111f;color:#d8e8ff;border:1px solid #2b405f;border-radius:12px;padding:14px;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none;margin-top:12px}
-textarea:focus{border-color:var(--blue)}button,select{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#1b2a42;color:var(--text);font-weight:600;cursor:pointer}button.primary{background:var(--blue);border-color:var(--blue);color:white}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hint{color:var(--muted);font-size:12px;line-height:1.6;margin:10px 0 0}
-#status{font-size:13px;margin-top:12px;padding:10px;border-radius:10px;background:#1b2a42;color:#cbd9eb}#status.ok{color:#8de6bd;background:#123328}#status.err{color:#ff9da4;background:#3b2028}
-.tablewrap{overflow:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:9px 11px;border:1px solid var(--line);text-align:left}th{background:#1b2a42;color:#bcd4fa}pre{white-space:pre-wrap;word-break:break-word;background:#08111f;padding:12px;border-radius:10px;color:#cbd9eb;font-size:12px}
-details{color:var(--muted);font-size:13px}summary{cursor:pointer;color:#cbd9eb;font-weight:600}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--line:#293b56;--muted:#9aabc2;--text:#edf4ff;--blue:#4f8cff;--green:#32c98a;--red:#ff7882;--shadow:0 12px 35px #0003}
+:root.light{color-scheme:light;--bg:#f2f6fc;--panel:#fff;--panel2:#edf3fb;--line:#d8e2f0;--muted:#5e6e84;--text:#172338;--blue:#2869dc;--green:#087b50;--red:#c62d42;--shadow:0 10px 28px #1b355015}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);background-image:radial-gradient(ellipse at 15% 0%,#25416a55,transparent 45%);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+header{max-width:1100px;margin:auto;padding:18px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#438bff,#2454c5);display:grid;place-items:center;font-size:22px;box-shadow:0 7px 18px #2465d955}h1{font-size:19px;margin:0}header p{color:var(--muted);margin:3px 0 0;font-size:12px}.header-actions{display:flex;gap:8px}button,select{font:inherit;border:1px solid var(--line);border-radius:11px;padding:10px 13px;background:var(--panel2);color:var(--text);font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:wait}button.primary{background:var(--blue);border-color:var(--blue);color:white}button.ghost{background:transparent}.iconbtn{padding:9px 11px}
+nav{max-width:1100px;margin:0 auto;padding:5px 14px 12px;display:flex;gap:7px;overflow:auto}nav button{white-space:nowrap;font-size:13px;padding:9px 13px}nav button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+main{max-width:1100px;margin:auto;padding:0 14px 40px}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:0 0 13px;box-shadow:var(--shadow);min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tag{font-size:11px;border:1px solid #315b50;color:#7ce0b5;background:#14372f;padding:5px 9px;border-radius:20px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+textarea{width:100%;min-height:270px;resize:vertical;background:#08111f;color:#d8e8ff;border:1px solid #2b405f;border-radius:13px;padding:14px;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none;margin-top:12px;tab-size:2}textarea:focus{border-color:var(--blue)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:13px}.hint{color:var(--muted);font-size:12px;line-height:1.65;margin:10px 0 0}#status{font-size:13px;margin-top:12px;padding:11px;border-radius:11px;background:var(--panel2);color:var(--text);overflow-wrap:anywhere}#status.ok{color:#8de6bd;background:#123328}#status.err{color:#ffadb4;background:#3b2028}.tablewrap{overflow:auto;margin-top:10px;border-radius:10px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:9px 11px;border:1px solid var(--line);text-align:left}th{background:var(--panel2);color:var(--text)}pre{white-space:pre-wrap;word-break:break-word;background:#08111f;padding:12px;border-radius:10px;color:#cbd9eb;font-size:12px;overflow:auto}details{color:var(--muted);font-size:13px}summary{cursor:pointer;color:var(--text);font-weight:650;padding:5px 0}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px}.stat b{display:block;font-size:20px}.stack{display:grid;gap:9px}.lesson{width:100%;text-align:left;background:var(--panel2);margin-top:8px}.lesson span{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:4px}.hidden{display:none!important}.result-empty{padding:15px;color:var(--muted);font-size:13px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}.section-title{font-size:17px;margin:2px 0 12px}.pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:30px;padding:5px 9px;font-size:11px;color:var(--muted)}
+@media(max-width:760px){header{padding-top:13px}.grid{grid-template-columns:1fr}.editor-card{order:0}.side-card{order:1}textarea{min-height:235px}.card{padding:13px}.hide-mobile{display:none}}
+</style></head>
 <body>
-<header>
-  <h1>⚡ Forhad SQL Playground</h1>
-  <p>HSC ICT Chapter 6 · SQL লিখো, Run করো, Output দেখো</p>
-</header>
+<header><div class="brand"><div class="logo">⚡</div><div><h1>Forhad SQL Playground</h1><p>HSC ICT · Advanced SQL · Learn by doing</p></div></div><div class="header-actions"><button class="ghost iconbtn" id="themeBtn" title="Toggle theme">☀️</button><button class="primary" id="installBtn" hidden>Install App</button></div></header>
+<nav aria-label="Main navigation"><button class="active" data-page="playground">⌨️ Playground</button><button data-page="practice">🎓 HSC Practice</button><button data-page="reference">📚 SQL Guide</button><button data-page="about">ℹ️ About</button></nav>
 <main>
-  <section class="card">
-    <div class="top"><strong>SQL Editor</strong><span class="tag" id="engine">Database loading…</span></div>
-    <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off">CREATE TABLE STUDENT_RESULT(
+<section id="page-playground">
+<div class="grid"><div class="card editor-card"><div class="top"><strong>SQL Editor</strong><span class="tag" id="engine">Database loading…</span></div>
+<textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="SQL editor">CREATE TABLE STUDENT_RESULT(
   ROLL INT PRIMARY KEY NOT NULL,
   NAME TEXT(50) NOT NULL,
   GPA FLOAT NOT NULL,
@@ -41,88 +36,44 @@ INSERT INTO STUDENT_RESULT(ROLL, NAME, GPA, POSITION) VALUES
 (105, 'QAFI', 3.00, 5);
 
 SELECT * FROM STUDENT_RESULT;</textarea>
-    <div class="actions">
-      <button class="primary" id="run" disabled>▶ RUN QUERY</button>
-      <button id="clear">Clear editor</button>
-      <button id="sample">Load example</button>
-      <button id="reset">Reset database</button>
-    </div>
-    <p class="hint">একাধিক SQL command একসঙ্গে চালানো যাবে। প্রতিটি command-এর শেষে ; দাও। SELECT করলে নিচে টেবিল দেখাবে। Database এই browser-এ সংরক্ষিত থাকবে।</p>
-    <div id="status">SQL engine প্রস্তুত হচ্ছে… প্রথমবার ইন্টারনেট লাগবে।</div>
-  </section>
-  <section class="card">
-    <div class="top"><strong>Output</strong><span class="small" id="count"></span></div>
-    <div id="output" class="small">এখানে Query-এর ফলাফল দেখা যাবে।</div>
-  </section>
-  <section class="card">
-    <strong>Quick SQL reference</strong>
-    <details style="margin-top:12px">
-      <summary>কিছু উদাহরণ</summary>
-      <pre>SELECT * FROM STUDENT_RESULT;
-
-SELECT NAME, GPA FROM STUDENT_RESULT;
-
-SELECT * FROM STUDENT_RESULT WHERE GPA > 4.00;
-
-UPDATE STUDENT_RESULT SET GPA = 4.80 WHERE ROLL = 102;
-
-DELETE FROM STUDENT_RESULT WHERE ROLL = 105;</pre>
-      <p>নতুন করে টেবিল বানাতে চাইলে আগে Reset database চাপো, অথবা আলাদা টেবিলের নাম ব্যবহার করো।</p>
-    </details>
-  </section>
-  <footer>Forhad SQL Playground · Practice tool for learning SQL</footer>
+<div class="actions"><button class="primary" id="run" disabled>▶ RUN QUERY</button><button id="clear">Clear</button><button id="sample">Load Example</button><button id="reset">Reset Database</button></div>
+<p class="hint">একাধিক SQL command একসঙ্গে চালানো যাবে। প্রতিটি command-এর শেষে <code>;</code> দাও। Ctrl + Enter চাপলেও Query Run হবে। Database এই browser-এ সংরক্ষিত থাকে।</p><div id="status">SQL Engine প্রস্তুত হচ্ছে… প্রথমবার ইন্টারনেট লাগবে।</div></div>
+<aside class="side-card"><div class="card"><div class="top"><strong>Workspace</strong><span class="pill">Local database</span></div><div class="stack" style="grid-template-columns:1fr 1fr;margin-top:12px"><div class="stat"><span class="small">Engine</span><b id="engineStat">—</b></div><div class="stat"><span class="small">Rows shown</span><b id="rowStat">0</b></div></div><p class="hint">তোমার SQL ও Database তোমার browser-এর মধ্যেই থাকে। অন্য ডিভাইসে নিজে থেকে sync হয় না।</p></div>
+<div class="card"><strong>Quick examples</strong><button class="lesson" data-example="select">SELECT query<span>সব বা নির্দিষ্ট কলাম দেখা</span></button><button class="lesson" data-example="where">WHERE condition<span>শর্ত অনুযায়ী তথ্য খোঁজা</span></button><button class="lesson" data-example="sort">ORDER BY<span>তথ্য সাজানো</span></button><button class="lesson" data-example="update">UPDATE<span>তথ্য পরিবর্তন</span></button><button class="lesson" data-example="delete">DELETE<span>তথ্য মুছে ফেলা</span></button></div></aside></div>
+<div class="card"><div class="top"><strong>Output</strong><span class="small" id="count">No results yet</span></div><div id="output" class="result-empty">এখানে Query-এর ফলাফল দেখা যাবে।</div></div>
+</section>
+<section id="page-practice" class="hidden"><div class="card"><h2 class="section-title">HSC ICT · Chapter 6 Practice</h2><p class="muted">বোর্ড পরীক্ষার প্রস্তুতির জন্য SQL command-এর উদাহরণ। যেকোনো একটি চাপলে Editor-এ Query চলে যাবে।</p><div id="practiceList"></div></div></section>
+<section id="page-reference" class="hidden"><div class="card"><h2 class="section-title">SQL Quick Guide</h2><details open><summary>CREATE TABLE — নতুন Table তৈরি</summary><pre>CREATE TABLE EMPLOYEE (
+  ID INT NOT NULL,
+  NAME VARCHAR(50) NOT NULL,
+  SALARY INT NOT NULL
+);</pre></details><details><summary>INSERT INTO — তথ্য যোগ</summary><pre>INSERT INTO EMPLOYEE (ID, NAME, SALARY)
+VALUES (1001, 'ANIKA', 40000);</pre></details><details><summary>SELECT — তথ্য দেখা</summary><pre>SELECT * FROM EMPLOYEE;
+SELECT NAME, SALARY FROM EMPLOYEE;</pre></details><details><summary>WHERE — শর্ত দেওয়া</summary><pre>SELECT * FROM EMPLOYEE
+WHERE SALARY > 25000;</pre></details><details><summary>UPDATE — তথ্য পরিবর্তন</summary><pre>UPDATE EMPLOYEE
+SET SALARY = 45000
+WHERE ID = 1001;</pre></details><details><summary>DELETE — তথ্য মুছে ফেলা</summary><pre>DELETE FROM EMPLOYEE
+WHERE ID = 1001;</pre></details><details><summary>ORDER BY — সাজানো</summary><pre>SELECT * FROM EMPLOYEE
+ORDER BY SALARY DESC;</pre></details><p class="hint">মনে রাখবে: UPDATE বা DELETE করার সময় WHERE না দিলে একাধিক Row পরিবর্তিত বা মুছে যেতে পারে।</p></div></section>
+<section id="page-about" class="hidden"><div class="card"><h2 class="section-title">Forhad SQL Playground</h2><p>একটি browser-based SQL learning app, HSC ICT শিক্ষার্থী এবং SQL অনুশীলনকারীদের জন্য।</p><p class="muted">Powered by SQLite (sql.js). Database browser-এর local storage-এ রাখা হয়। এটি একটি শিক্ষামূলক playground; production database server নয়।</p><p><span class="pill">Version 1.0</span> <span class="pill">Installable PWA</span> <span class="pill">Mobile + Web</span></p></div></section>
+<div class="footer">Forhad SQL Playground · Learn SQL step by step</div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-let db=null;
-const STORE='forhad_sql_playground_db_v1';
-const starter=$('sql').value;
-function setStatus(msg,type=''){ $('status').textContent=msg; $('status').className=type; }
-function showResults(results){
-  const out=$('output'); out.innerHTML=''; let total=0;
-  if(!results.length){out.textContent='Command executed successfully. (কোনো result table নেই)';$('count').textContent='Success';return;}
-  results.forEach((r,i)=>{
-    const wrap=document.createElement('div');wrap.className='tablewrap';
-    const table=document.createElement('table');const thead=document.createElement('thead');const tr=document.createElement('tr');
-    r.columns.forEach(c=>{const th=document.createElement('th');th.textContent=c;tr.appendChild(th)});thead.appendChild(tr);table.appendChild(thead);
-    const tbody=document.createElement('tbody');
-    r.values.forEach(row=>{const rr=document.createElement('tr');row.forEach(v=>{const td=document.createElement('td');td.textContent=v===null?'NULL':String(v);rr.appendChild(td)});tbody.appendChild(rr)});
-    table.appendChild(tbody);wrap.appendChild(table);out.appendChild(wrap);total+=r.values.length;
-  });
-  $('count').textContent=total+' row(s) returned';
-}
-async function init(){
- try{
-  if(!window.initSqlJs) throw new Error('SQL library load হয়নি। ইন্টারনেট সংযোগ দেখে পেজটি refresh করো।');
-  const SQL=await initSqlJs({locateFile:file=>'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+file});
-  const saved=localStorage.getItem(STORE);
-  if(saved){try{db=new SQL.Database(new Uint8Array(JSON.parse(saved)))}catch(e){db=new SQL.Database()}}
-  else db=new SQL.Database();
-  $('engine').textContent='SQLite engine ready';$('run').disabled=false;
-  setStatus('Ready! তোমার SQL Query লিখে RUN QUERY চাপো।','ok');
- }catch(e){$('engine').textContent='Not connected';setStatus(e.message,'err')}
-}
-function save(){if(db)localStorage.setItem(STORE,JSON.stringify(Array.from(db.export())))}
-$('run').addEventListener('click',()=>{
- if(!db)return;
- const query=$('sql').value.trim();if(!query){setStatus('আগে SQL Query লেখো।','err');return}
- try{
-  const results=db.exec(query);save();showResults(results);
-  setStatus('Query সফলভাবে execute হয়েছে।','ok');
- }catch(e){setStatus('SQL Error: '+e.message,'err');$('output').textContent='Query-তে ভুল আছে। Error message দেখে ঠিক করো।';$('count').textContent='Failed'}
-});
-$('clear').onclick=()=>{$('sql').value='';$('sql').focus()};
-$('sample').onclick=()=>{$('sql').value=starter};
-$('reset').onclick=()=>{
- if(!confirm('Database-এর সব table ও data মুছে নতুন করে শুরু করবে?'))return;
- if(window.SQLConstructor){};
- if(db){db.close();db=null}
- localStorage.removeItem(STORE);
- location.reload();
-};
-$('sql').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')$('run').click()});
-init();
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);let db=null,SQLConstructor=null;const STORE='forhad_sql_playground_db_v1';const starter=$('sql').value;
+const examples={select:'SELECT * FROM STUDENT_RESULT;\n\nSELECT NAME, GPA FROM STUDENT_RESULT;',where:'SELECT * FROM STUDENT_RESULT WHERE GPA > 4.00;',sort:'SELECT * FROM STUDENT_RESULT ORDER BY GPA DESC;',update:'UPDATE STUDENT_RESULT SET GPA = 4.80 WHERE ROLL = 102;\nSELECT * FROM STUDENT_RESULT;',delete:'DELETE FROM STUDENT_RESULT WHERE ROLL = 105;\nSELECT * FROM STUDENT_RESULT;'};
+function setStatus(msg,type=''){ $('status').textContent=msg;$('status').className=type; }
+function showResults(results){const out=$('output');out.replaceChildren();let total=0;if(!results.length){out.textContent='Command executed successfully. (কোনো result table নেই)';$('count').textContent='Success';$('rowStat').textContent='0';return;}
+results.forEach(r=>{const wrap=document.createElement('div');wrap.className='tablewrap';const table=document.createElement('table');const thead=document.createElement('thead');const tr=document.createElement('tr');r.columns.forEach(c=>{const th=document.createElement('th');th.textContent=c;tr.appendChild(th)});thead.appendChild(tr);table.appendChild(thead);const tbody=document.createElement('tbody');r.values.forEach(row=>{const rr=document.createElement('tr');row.forEach(v=>{const td=document.createElement('td');td.textContent=v===null?'NULL':String(v);rr.appendChild(td)});tbody.appendChild(rr)});table.appendChild(tbody);wrap.appendChild(table);out.appendChild(wrap);total+=r.values.length;});$('count').textContent=total+' row(s) returned';$('rowStat').textContent=String(total);}
+function save(){if(db){try{localStorage.setItem(STORE,JSON.stringify(Array.from(db.export())))}catch(e){setStatus('Database save করা যায়নি: '+e.message,'err')}}}
+async function init(){try{if(!window.initSqlJs)throw new Error('SQL library load হয়নি। Internet connection দেখে refresh করো।');SQLConstructor=await initSqlJs({locateFile:file=>'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+file});const saved=localStorage.getItem(STORE);if(saved){try{db=new SQLConstructor.Database(new Uint8Array(JSON.parse(saved)))}catch(e){db=new SQLConstructor.Database()}}else db=new SQLConstructor.Database();$('engine').textContent='SQLite ready';$('engineStat').textContent='Ready';$('run').disabled=false;setStatus('Ready! SQL Query লিখে RUN QUERY চাপো।','ok');}catch(e){$('engine').textContent='Not connected';$('engineStat').textContent='Offline';setStatus(e.message,'err')}}
+$('run').addEventListener('click',()=>{if(!db)return;const query=$('sql').value.trim();if(!query){setStatus('আগে SQL Query লেখো।','err');return}try{const results=db.exec(query);save();showResults(results);setStatus('Query সফলভাবে execute হয়েছে।','ok')}catch(e){setStatus('SQL Error: '+e.message,'err');$('output').textContent='Query-তে ভুল আছে। Error message দেখে ঠিক করো।';$('count').textContent='Failed'}});
+$('clear').onclick=()=>{$('sql').value='';$('sql').focus()};$('sample').onclick=()=>{$('sql').value=starter};$('reset').onclick=()=>{if(!confirm('Database-এর সব table ও data মুছে নতুন করে শুরু করবে?'))return;if(db){db.close();db=null}localStorage.removeItem(STORE);location.reload()};$('sql').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')$('run').click()});
+document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('main section[id^="page-"]').forEach(s=>s.classList.toggle('hidden',s.id!=='page-'+btn.dataset.page));}));
+document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>{ $('sql').value=examples[b.dataset.example];document.querySelector('[data-page="playground"]').click();$('sql').focus();}));
+const practice=[['Create Table','একটি STUDENT টেবিল তৈরি করো।','CREATE TABLE STUDENT (ROLL INT NOT NULL, NAME VARCHAR(50) NOT NULL, GPA FLOAT NOT NULL);'],['Insert Data','STUDENT টেবিলে একটি শিক্ষার্থীর তথ্য যোগ করো।',"INSERT INTO STUDENT (ROLL, NAME, GPA) VALUES (101, 'RAFI', 5.00);"],['Select All','টেবিলের সব তথ্য দেখাও।','SELECT * FROM STUDENT;'],['Condition','যাদের GPA 4.00-এর বেশি তাদের দেখাও।','SELECT * FROM STUDENT WHERE GPA > 4.00;'],['Sorting','GPA অনুযায়ী বেশি থেকে কম সাজাও।','SELECT * FROM STUDENT ORDER BY GPA DESC;'],['Update','ROLL 101-এর GPA পরিবর্তন করো।','UPDATE STUDENT SET GPA = 4.80 WHERE ROLL = 101;'],['Delete','ROLL 101-এর তথ্য মুছে ফেলো।','DELETE FROM STUDENT WHERE ROLL = 101;']];
+practice.forEach(([title,desc,code])=>{const b=document.createElement('button');b.className='lesson';b.innerHTML='';const strong=document.createElement('strong');strong.textContent=title;const span=document.createElement('span');span.textContent=desc;b.append(strong,span);b.onclick=()=>{$('sql').value=code;document.querySelector('[data-page="playground"]').click();};$('practiceList').appendChild(b)});
+$('themeBtn').onclick=()=>{document.documentElement.classList.toggle('light');localStorage.setItem('forhad_sql_theme',document.documentElement.classList.contains('light')?'light':'dark')};if(localStorage.getItem('forhad_sql_theme')==='light')document.documentElement.classList.add('light');
+let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true};window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;setStatus('App ইনস্টল হয়েছে!','ok')});
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}init();
+</script></body></html>
