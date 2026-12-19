@@ -86,6 +86,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080f1d;color:#dceaff
 .table-list{display:grid;gap:7px;margin-top:12px}
 .table-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface2);font-size:12px}
 .table-item code{color:var(--mint)}
+#tableSearch:focus{outline:3px solid #6c9cff55;outline-offset:2px}
+.history-query{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font:11px ui-monospace,monospace;text-align:left}
+.history-actions{display:flex;gap:5px;flex:none}
 .mcq{border:1px solid var(--line);border-radius:15px;padding:15px;background:var(--surface2);margin-top:12px}
 .mcq h3{font-size:14px;margin:0 0 12px}.options{display:grid;gap:8px}
 .option{width:100%;text-align:left;font-size:13px;background:var(--surface)}
@@ -142,13 +145,14 @@ VALUES
 
 SELECT * FROM Patient;</textarea>
         <div class="toolbar"><button class="primary" id="runBtn" disabled>▶ Run Query</button><button id="loadBtn">↻ Load Patient Example</button><button id="clearBtn">Clear Editor</button></div>
-        <div class="toolbar"><button class="small" id="resetBtn">Reset Database</button><button class="small" id="copyBtn">Copy SQL</button><span class="tiny" style="align-self:center">Shortcut: Ctrl + Enter</span></div>
+        <div class="toolbar"><button class="small" id="resetBtn">Reset Database</button><button class="small" id="copyBtn">Copy SQL</button><button class="small" id="historyBtn">Query History</button><span class="tiny" style="align-self:center">Shortcut: Ctrl + Enter</span></div>
         <p class="hint">একাধিক SQL command একসঙ্গে চালাতে পারো। প্রতিটি command-এর শেষে <code>;</code> দাও। Database এই browser-এ সংরক্ষিত থাকবে।</p>
         <div class="status" id="status" role="status">SQL Engine প্রস্তুত হচ্ছে… প্রথমবার Internet connection প্রয়োজন।</div>
       </div>
       <div class="panel output-panel">
         <div class="panel-head"><div class="panel-title">Query Output</div><span class="pill" id="resultCount">No results yet</span></div>
         <div id="output" class="output-empty">তোমার Query-এর ফলাফল এখানে দেখা যাবে।</div>
+        <div id="historyPanel" hidden style="margin-top:14px"><div class="panel-head"><strong class="tiny">Recent Queries</strong><button class="small" id="clearHistoryBtn">Clear History</button></div><div id="historyList" class="table-list"></div></div>
       </div>
     </div>
     <aside>
@@ -169,6 +173,7 @@ SELECT * FROM Patient;</textarea>
       </div>
       <div class="panel">
         <div class="panel-head"><div class="panel-title">Your Tables</div><button class="small" id="refreshTables">Refresh</button></div>
+        <input id="tableSearch" type="search" placeholder="Search table..." aria-label="Search tables" style="width:100%;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);font:inherit">
         <div id="tableList" class="table-list"><div class="tiny">Engine চালু হলে Table দেখা যাবে।</div></div>
       </div>
     </aside>
@@ -197,7 +202,7 @@ SELECT * FROM Patient;</textarea>
     <p>একটি browser-based SQL learning lab, HSC ICT শিক্ষার্থী এবং SQL অনুশীলনকারীদের জন্য।</p>
     <div class="stats"><div class="stat"><span>Database Engine</span><b>SQLite</b></div><div class="stat"><span>Platform</span><b>Web + PWA</b></div></div>
     <p class="hint">Powered by sql.js. এটি একটি শিক্ষামূলক playground; production database server নয়। Database তোমার browser-এর local storage-এ সংরক্ষিত হয়।</p>
-    <p><span class="pill">Version 2.0</span> <span class="pill">Mobile Friendly</span> <span class="pill">Learning Lab</span></p>
+    <p><span class="pill">Version 2.1</span> <span class="pill">Mobile Friendly</span> <span class="pill">Learning Lab</span></p>
   </div>
 </section>
 <div class="footer">Forhad SQL Playground · Build skills one query at a time.</div>
@@ -214,6 +219,8 @@ const STORE = 'forhad_sql_playground_db_v2';
 const THEME = 'forhad_sql_theme';
 let db = null, SQL = null, installPrompt = null;
 let lastRows = 0;
+const HISTORY_KEY = 'forhad_sql_query_history_v21';
+let queryHistory = [];
 
 const patientSQL = `CREATE TABLE IF NOT EXISTS Patient(
   Name VARCHAR(50) NOT NULL,
@@ -279,13 +286,48 @@ const mcqs = [
  {q:'তথ্য বড় থেকে ছোট সাজাতে কোনটি ব্যবহার করবে?',a:['ASC','DESC','GROUP','DISTINCT'],correct:1,why:'DESC মানে descending বা বড় থেকে ছোট ক্রম।'},
  {q:'টেবিলে নতুন রেকর্ড যোগ করার Command কোনটি?',a:['UPDATE','ALTER','INSERT INTO','DELETE'],correct:2,why:'INSERT INTO দিয়ে নতুন row বা record যোগ করা হয়।'}
 ];
-let mcqIndex=0, mcqScore=0, mcqAnswered=false;
+let mcqIndex=0, mcqScore=0, mcqAnswered=false, mcqWrong=[];
 
 function status(message,type=''){ $('status').textContent=message; $('status').className='status '+type; }
 function saveDatabase(){
  if(!db) return false;
- try{localStorage.setItem(STORE,JSON.stringify(Array.from(db.export())));return true;}
- catch(e){status('Database save করা যায়নি: '+e.message,'err');return false;}
+ try{
+  const bytes = db.export();
+  localStorage.setItem(STORE, JSON.stringify(Array.from(bytes)));
+  return true;
+ }catch(e){
+  console.warn('Database persistence failed:', e);
+  return false;
+ }
+}
+function loadHistory(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');
+  queryHistory=Array.isArray(saved)?saved.filter(x=>typeof x==='string').slice(0,12):[];
+ }catch(e){queryHistory=[];}
+ renderHistory();
+}
+function addHistory(query){
+ queryHistory.unshift(query);
+ queryHistory=[...new Set(queryHistory)].slice(0,12);
+ try{localStorage.setItem(HISTORY_KEY,JSON.stringify(queryHistory));}catch(e){}
+ renderHistory();
+}
+function renderHistory(){
+ const host=$('historyList');
+ if(!host)return;
+ host.replaceChildren();
+ if(!queryHistory.length){
+  const empty=document.createElement('div');empty.className='tiny';empty.textContent='এখনো কোনো query history নেই।';host.append(empty);return;
+ }
+ queryHistory.forEach(query=>{
+  const row=document.createElement('div');row.className='table-item';
+  const label=document.createElement('button');label.className='history-query subtle';label.textContent=query;label.title=query;
+  label.onclick=()=>loadSQL(query);
+  const actions=document.createElement('div');actions.className='history-actions';
+  const run=document.createElement('button');run.className='small';run.textContent='Load';run.onclick=()=>loadSQL(query);
+  actions.append(run);row.append(label,actions);host.append(row);
+ });
 }
 function refreshTableList(){
  const host=$('tableList');host.replaceChildren();
@@ -294,7 +336,10 @@ function refreshTableList(){
   const res=db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name;");
   const names=res.length?res[0].values.map(r=>r[0]):[];
   if(!names.length){host.innerHTML='<div class="tiny">এখনো কোনো Table তৈরি হয়নি।</div>';return;}
-  names.forEach(name=>{
+  const filter=($('tableSearch')?.value||'').trim().toLowerCase();
+  const filtered=names.filter(name=>name.toLowerCase().includes(filter));
+  if(!filtered.length){host.textContent=filter?'কোনো matching table পাওয়া যায়নি।':'এখনো কোনো Table তৈরি হয়নি।';return;}
+  filtered.forEach(name=>{
    const row=document.createElement('div');row.className='table-item';
    const code=document.createElement('code');code.textContent=name;
    const btn=document.createElement('button');btn.className='small';btn.textContent='View';
@@ -342,17 +387,29 @@ function runQuery(){
  if(!db)return;
  const query=$('sql').value.trim();
  if(!query){status('আগে SQL Query লেখো।','err');return;}
+ let began=false, committed=false;
  try{
-  db.run('BEGIN TRANSACTION;');
+  // Keep each submitted batch atomic. Explicit transaction commands inside
+  // the editor are not supported by this wrapper.
+  db.run('BEGIN TRANSACTION;');began=true;
   const results=db.exec(query);
-  db.run('COMMIT;');
-  if(!saveDatabase()) throw new Error('Database সংরক্ষণ করা যায়নি। Browser storage space পরীক্ষা করো।');
-  showResults(results);refreshTableList();status('Query সফলভাবে execute এবং save হয়েছে।','ok');
+  db.run('COMMIT;');committed=true;began=false;
+
+  showResults(results);
+  refreshTableList();
+  addHistory(query);
+
+  if(saveDatabase()){
+   status('Query সফলভাবে execute এবং save হয়েছে।','ok');
+  }else{
+   status('Query execute হয়েছে, কিন্তু browser storage-এ save হয়নি। Page refresh করলে এই পরিবর্তন হারিয়ে যেতে পারে।','err');
+  }
  }catch(e){
-  try{db.run('ROLLBACK;');}catch(_){}
+  if(began&&!committed){try{db.run('ROLLBACK;');}catch(_){}}
   status('SQL Error: '+e.message,'err');
-  $('output').className='output-empty';$('output').textContent='Query-তে সমস্যা হয়েছে। Error message দেখে SQL ঠিক করে আবার চেষ্টা করো।';
-  $('resultCount').textContent='Query failed';$('rowStat').textContent='0';
+  $('output').className='output-empty';
+  $('output').textContent='Query-তে সমস্যা হয়েছে। Error message দেখে SQL ঠিক করে আবার চেষ্টা করো।';
+  $('resultCount').textContent='Query failed';$('rowStat').textContent='0';lastRows=0;
   refreshTableList();
  }
 }
@@ -361,8 +418,16 @@ async function init(){
   if(!window.initSqlJs)throw new Error('SQL library load হয়নি। Internet connection দেখে refresh করো।');
   SQL=await initSqlJs({locateFile:file=>'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+file});
   const saved=localStorage.getItem(STORE);
-  if(saved){try{db=new SQL.Database(new Uint8Array(JSON.parse(saved)));}catch(e){db=new SQL.Database();status('আগের Database পড়া যায়নি; নতুন Database শুরু হয়েছে।','err');}}
-  else db=new SQL.Database();
+  const oldSaved=localStorage.getItem('forhad_sql_playground_db_v1');
+  if(saved){
+   try{db=new SQL.Database(new Uint8Array(JSON.parse(saved)));}
+   catch(e){db=new SQL.Database();status('আগের Database পড়া যায়নি; নতুন Database শুরু হয়েছে।','err');}
+  }else if(oldSaved){
+   try{
+    db=new SQL.Database(new Uint8Array(JSON.parse(oldSaved)));
+    status('আগের v1 Database পাওয়া গেছে এবং v2-তে আনা হয়েছে।','ok');
+   }catch(e){db=new SQL.Database();status('পুরোনো Database পড়া যায়নি; নতুন Database শুরু হয়েছে।','err');}
+  }else db=new SQL.Database();
   $('engineBadge').textContent='SQLite Ready';$('engineBadge').classList.add('ready');
   $('engineStat').textContent='Ready';$('heroEngine').textContent='●';$('runBtn').disabled=false;
   if(!localStorage.getItem(STORE))saveDatabase();
@@ -404,11 +469,11 @@ function renderMCQ(){
   const btn=document.createElement('button');btn.className='option';btn.textContent=String.fromCharCode(65+i)+'. '+answer;
   btn.onclick=()=>{
    if(mcqAnswered)return;mcqAnswered=true;
-   const correct=i===item.correct;if(correct)mcqScore++;
+   const correct=i===item.correct;if(correct)mcqScore++;else mcqWrong.push(item.q);
    [...opts.children].forEach((b,j)=>{b.disabled=true;if(j===item.correct)b.classList.add('correct');else if(j===i)b.classList.add('wrong');});
    const fb=document.createElement('div');fb.className='feedback';fb.textContent=(correct?'সঠিক উত্তর! ':'ভুল উত্তর। সঠিক উত্তর: '+item.a[item.correct]+'. ')+item.why;box.append(fb);
    const next=document.createElement('button');next.className='primary';next.style.marginTop='12px';next.textContent=mcqIndex===mcqs.length-1?'See Score':'Next Question →';
-   next.onclick=()=>{if(mcqIndex<mcqs.length-1){mcqIndex++;renderMCQ();}else{host.innerHTML='';const done=document.createElement('div');done.className='mcq';done.innerHTML='<h3>Practice complete!</h3>';const score=document.createElement('p');score.textContent='তোমার স্কোর: '+mcqScore+' / '+mcqs.length;const again=document.createElement('button');again.className='primary';again.textContent='Try Again';again.onclick=()=>{mcqIndex=0;mcqScore=0;renderMCQ();};done.append(score,again);host.append(done);$('mcqProgress').textContent='Completed';}};
+   next.onclick=()=>{if(mcqIndex<mcqs.length-1){mcqIndex++;renderMCQ();}else{host.innerHTML='';const done=document.createElement('div');done.className='mcq';done.innerHTML='<h3>Practice complete!</h3>';const score=document.createElement('p');const percent=Math.round((mcqScore/mcqs.length)*100);score.textContent='তোমার স্কোর: '+mcqScore+' / '+mcqs.length+' ('+percent+'%)';done.append(score);if(mcqWrong.length){const missed=document.createElement('div');missed.className='feedback';missed.textContent='যে প্রশ্নগুলো আবার Practice করবে: '+mcqWrong.join(' · ');done.append(missed);}const again=document.createElement('button');again.className='primary';again.textContent='Try Again';again.onclick=()=>{mcqIndex=0;mcqScore=0;mcqWrong=[];renderMCQ();};done.append(score,again);host.append(done);$('mcqProgress').textContent='Completed';}};
    box.append(next);
   };opts.append(btn);
  });box.append(opts);host.append(box);
@@ -427,6 +492,9 @@ $('resetBtn').addEventListener('click',()=>{
  try{if(db)db.close();db=null;localStorage.removeItem(STORE);location.reload();}catch(e){status('Reset করা যায়নি: '+e.message,'err');}
 });
 $('refreshTables').addEventListener('click',refreshTableList);
+$('tableSearch').addEventListener('input',refreshTableList);
+$('historyBtn').addEventListener('click',()=>{$('historyPanel').hidden=!$('historyPanel').hidden;renderHistory();});
+$('clearHistoryBtn').addEventListener('click',()=>{queryHistory=[];try{localStorage.removeItem(HISTORY_KEY);}catch(e){}renderHistory();});
 document.querySelectorAll('[data-snippet]').forEach(b=>b.addEventListener('click',()=>loadSQL(snippets[b.dataset.snippet])));
 $('themeBtn').addEventListener('click',()=>{
  const light=document.documentElement.classList.toggle('light');
@@ -434,9 +502,10 @@ $('themeBtn').addEventListener('click',()=>{
 });
 $('closeModal').addEventListener('click',()=>$('modalBackdrop').classList.remove('show'));
 $('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))$('modalBackdrop').classList.remove('show');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modalBackdrop').classList.remove('show');});
 $('sql').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runQuery();}});
 if(localStorage.getItem(THEME)==='light'){document.documentElement.classList.add('light');$('themeBtn').textContent='🌙';}
-buildPractice();buildGuide();renderMCQ();
+buildPractice();buildGuide();renderMCQ();loadHistory();
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false;});
 $('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true;});
 window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;status('App install হয়েছে!','ok');});
