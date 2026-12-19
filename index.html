@@ -12,505 +12,126 @@
 <style>
 :root{color-scheme:dark;--bg:#090e1b;--surface:#111a2c;--surface2:#17243a;--surface3:#1d2d47;--line:#293b58;--text:#edf4ff;--muted:#91a3bf;--blue:#6c9cff;--blue2:#3977ef;--mint:#53dfb0;--amber:#ffc66d;--red:#ff7f8b;--shadow:0 18px 55px #0005;--radius:19px}
 :root.light{color-scheme:light;--bg:#f3f6fc;--surface:#fff;--surface2:#f0f4fb;--surface3:#e7eef9;--line:#dbe4f1;--text:#17243a;--muted:#63748e;--blue:#2869dc;--blue2:#1e56c4;--mint:#087b58;--amber:#946000;--red:#c83248;--shadow:0 14px 38px #29466a12}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% -5%,#274d8655,transparent 35%),radial-gradient(ellipse at 95% 10%,#284a6b30,transparent 28%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-button,textarea{font:inherit}
-button{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;transition:.18s ease}
-button:hover{transform:translateY(-1px);border-color:var(--blue)}
-button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-button.primary{background:linear-gradient(135deg,var(--blue2),#6b8df5);border-color:transparent;color:white}
-button.subtle{background:transparent}
-button.danger{color:var(--red)}
-button.small{font-size:12px;padding:7px 10px}
-button:focus-visible,textarea:focus-visible{outline:3px solid #6c9cff66;outline-offset:2px}
-.shell{max-width:1200px;margin:auto;padding:0 20px}
-header{padding:23px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:13px;min-width:0}
-.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#70a6ff,#345bd4);box-shadow:0 10px 25px #3269d955;color:#fff;font-size:23px;flex:none}
-.brand h1{font-size:20px;letter-spacing:-.4px;margin:0}
-.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
-.header-actions{display:flex;gap:8px;align-items:center}
-.hero{padding:17px 0 20px}
-.eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:var(--mint);font-weight:800}
-.hero h2{font-size:clamp(25px,4vw,39px);line-height:1.13;letter-spacing:-1.2px;margin:8px 0}
-.hero h2 span{background:linear-gradient(90deg,#8db8ff,#70e2c1);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin:0;color:var(--muted);max-width:680px}
-.hero-row{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}
-.hero-stats{display:flex;gap:9px;flex-wrap:wrap}
-.mini-stat{border:1px solid var(--line);background:#14213a99;padding:8px 12px;border-radius:12px;font-size:12px;color:var(--muted)}
-.mini-stat b{color:var(--text);margin-right:4px}
-nav{display:flex;gap:7px;overflow:auto;padding:8px 0 15px;scrollbar-width:thin}
-nav button{white-space:nowrap;font-size:13px;padding:9px 14px;background:transparent}
-nav button.active{background:var(--surface3);border-color:#5279bd;color:var(--text)}
-main{padding-bottom:42px}
-.page{display:none}.page.active{display:block}
-.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:15px;align-items:start}
-.panel{background:linear-gradient(155deg,var(--surface),var(--surface) 70%,#14223a);border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow);min-width:0;margin-bottom:15px}
-:root.light .panel{background:var(--surface)}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.panel-title{font-size:15px;font-weight:800}
-.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}
-.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);background:var(--surface2)}
-.pill.ready{color:var(--mint);border-color:#2d775f}
-.editor{width:100%;min-height:340px;resize:vertical;margin-top:14px;border:1px solid #314765;border-radius:15px;background:#080f1d;color:#dceaff;padding:16px;font:13px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;outline:none}
-.editor::selection{background:#365b9b}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
-.hint{font-size:12px;line-height:1.7;color:var(--muted);margin:11px 0 0}
-.status{margin-top:13px;border:1px solid var(--line);background:var(--surface2);padding:11px 13px;border-radius:12px;font-size:12px;overflow-wrap:anywhere}
-.status.ok{color:var(--mint);border-color:#286b58}.status.err{color:var(--red);border-color:#713846}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
-.stat{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
-.stat span{font-size:11px;color:var(--muted);display:block}.stat b{font-size:20px;display:block;margin-top:2px}
-.quick-list{display:grid;gap:8px;margin-top:12px}
-.quick{width:100%;text-align:left;padding:11px 12px;background:var(--surface2);font-size:13px}
-.quick span{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:3px}
-.output-panel{margin-top:0}
-.output-empty{color:var(--muted);padding:22px 8px;text-align:center;font-size:13px}
-.table-wrap{overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
-th{background:var(--surface3);font-weight:800}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#7892b00b}
-.result-block{margin-bottom:18px}.result-block:last-child{margin-bottom:0}
-.result-label{font-size:12px;font-weight:800;color:var(--mint)}
-.section-heading{font-size:21px;margin:5px 0 5px;letter-spacing:-.4px}
-.section-intro{color:var(--muted);font-size:13px;margin:0 0 16px}
-.practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.practice-card{border:1px solid var(--line);border-radius:15px;padding:14px;background:var(--surface2)}
-.practice-card h3{font-size:14px;margin:0 0 5px}.practice-card p{font-size:12px;color:var(--muted);margin:0 0 11px}
-.practice-card button{font-size:12px}
-.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-details{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:var(--surface2);margin-bottom:9px}
-summary{font-weight:800;font-size:13px;cursor:pointer}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080f1d;color:#dceaff;padding:12px;border-radius:10px;font:12px/1.7 ui-monospace,monospace;overflow:auto}
-.copy-row{display:flex;justify-content:flex-end;margin-top:7px}
-.table-list{display:grid;gap:7px;margin-top:12px}
-.table-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface2);font-size:12px}
-.table-item code{color:var(--mint)}
-#tableSearch:focus{outline:3px solid #6c9cff55;outline-offset:2px}
-.history-query{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font:11px ui-monospace,monospace;text-align:left}
-.history-actions{display:flex;gap:5px;flex:none}
-.mcq{border:1px solid var(--line);border-radius:15px;padding:15px;background:var(--surface2);margin-top:12px}
-.mcq h3{font-size:14px;margin:0 0 12px}.options{display:grid;gap:8px}
-.option{width:100%;text-align:left;font-size:13px;background:var(--surface)}
-.option.correct{border-color:var(--mint);color:var(--mint)}.option.wrong{border-color:var(--red);color:var(--red)}
-.feedback{font-size:12px;margin-top:10px;color:var(--muted)}
-.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0 0}
-.modal-backdrop{position:fixed;inset:0;background:#030712bb;display:none;place-items:center;padding:18px;z-index:10}
-.modal-backdrop.show{display:grid}
-.modal{width:min(560px,100%);max-height:80vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.editor{min-height:280px}}
-@media(max-width:560px){.shell{padding:0 13px}header{padding-top:15px}.brand h1{font-size:17px}.logo{width:42px;height:42px}.hero{padding-top:12px}.hero-stats{width:100%}.practice-grid,.guide-grid{grid-template-columns:1fr}.panel{padding:14px;border-radius:16px}.editor{min-height:245px;padding:12px;font-size:12px}.header-actions button{padding:8px 10px}.hide-mobile{display:none}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% -5%,#274d8655,transparent 35%),radial-gradient(ellipse at 95% 10%,#284a6b30,transparent 28%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+button,textarea,input{font:inherit}button{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;transition:.18s}button:hover{transform:translateY(-1px);border-color:var(--blue)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}button.primary{background:linear-gradient(135deg,var(--blue2),#6b8df5);border-color:transparent;color:white}button.subtle{background:transparent}button.danger{color:var(--red)}button.small{font-size:12px;padding:7px 10px}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #6c9cff66;outline-offset:2px}
+.shell{max-width:1200px;margin:auto;padding:0 20px}header{padding:23px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:13px;min-width:0}.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#70a6ff,#345bd4);box-shadow:0 10px 25px #3269d955;color:#fff;font-size:23px;flex:none}.brand h1{font-size:20px;letter-spacing:-.4px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.header-actions{display:flex;gap:8px;align-items:center}
+.hero{padding:17px 0 20px}.eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:var(--mint);font-weight:800}.hero h2{font-size:clamp(25px,4vw,39px);line-height:1.13;letter-spacing:-1.2px;margin:8px 0}.hero h2 span{background:linear-gradient(90deg,#8db8ff,#70e2c1);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{margin:0;color:var(--muted);max-width:680px}.hero-row{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}.hero-stats{display:flex;gap:9px;flex-wrap:wrap}.mini-stat{border:1px solid var(--line);background:#14213a99;padding:8px 12px;border-radius:12px;font-size:12px;color:var(--muted)}.mini-stat b{color:var(--text);margin-right:4px}
+nav{display:flex;gap:7px;overflow:auto;padding:8px 0 15px}nav button{white-space:nowrap;font-size:13px;padding:9px 14px;background:transparent}nav button.active{background:var(--surface3);border-color:#5279bd;color:var(--text)}main{padding-bottom:42px}.page{display:none}.page.active{display:block}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:15px;align-items:start}.panel{background:linear-gradient(155deg,var(--surface),var(--surface) 70%,#14223a);border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow);min-width:0;margin-bottom:15px}:root.light .panel{background:var(--surface)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.panel-title{font-size:15px;font-weight:800}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);background:var(--surface2)}.pill.ready{color:var(--mint);border-color:#2d775f}
+.editor{width:100%;min-height:340px;resize:vertical;margin-top:14px;border:1px solid #314765;border-radius:15px;background:#080f1d;color:#dceaff;padding:16px;font:13px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;outline:none}.editor::selection{background:#365b9b}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.hint{font-size:12px;line-height:1.7;color:var(--muted);margin:11px 0 0}.status{margin-top:13px;border:1px solid var(--line);background:var(--surface2);padding:11px 13px;border-radius:12px;font-size:12px;overflow-wrap:anywhere}.status.ok{color:var(--mint);border-color:#286b58}.status.err{color:var(--red);border-color:#713846}.status.warn{color:var(--amber);border-color:#8a672d}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.stat{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}.stat span{font-size:11px;color:var(--muted);display:block}.stat b{font-size:20px;display:block;margin-top:2px}.quick-list{display:grid;gap:8px;margin-top:12px}.quick{width:100%;text-align:left;padding:11px 12px;background:var(--surface2);font-size:13px}.quick span{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:3px}.output-empty{color:var(--muted);padding:22px 8px;text-align:center;font-size:13px}.table-wrap{overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--surface3);font-weight:800}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#7892b00b}.result-block{margin-bottom:18px}.result-block:last-child{margin-bottom:0}.result-label{font-size:12px;font-weight:800;color:var(--mint)}
+.section-heading{font-size:21px;margin:5px 0}.section-intro{color:var(--muted);font-size:13px;margin:0 0 16px}.practice-grid,.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.practice-card{border:1px solid var(--line);border-radius:15px;padding:14px;background:var(--surface2)}.practice-card h3{font-size:14px;margin:0 0 5px}.practice-card p{font-size:12px;color:var(--muted);margin:0 0 11px}.practice-card button{font-size:12px}details{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:var(--surface2);margin-bottom:9px}summary{font-weight:800;font-size:13px;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080f1d;color:#dceaff;padding:12px;border-radius:10px;font:12px/1.7 ui-monospace,monospace;overflow:auto}.copy-row{display:flex;justify-content:flex-end;margin-top:7px}.table-list{display:grid;gap:7px;margin-top:12px}.table-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface2);font-size:12px}.table-item code{color:var(--mint)}.history-query{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font:11px ui-monospace,monospace;text-align:left}.history-actions{display:flex;gap:5px;flex:none}
+.mcq{border:1px solid var(--line);border-radius:15px;padding:15px;background:var(--surface2);margin-top:12px}.mcq h3{font-size:14px;margin:0 0 12px}.options{display:grid;gap:8px}.option{width:100%;text-align:left;font-size:13px;background:var(--surface)}.option.correct{border-color:var(--mint);color:var(--mint)}.option.wrong{border-color:var(--red);color:var(--red)}.feedback{font-size:12px;margin-top:10px;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0 0}
+.modal-backdrop{position:fixed;inset:0;background:#030712bb;display:none;place-items:center;padding:18px;z-index:10}.modal-backdrop.show{display:grid}.modal{width:min(560px,100%);max-height:80vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.editor{min-height:280px}}@media(max-width:560px){.shell{padding:0 13px}header{padding-top:15px}.brand h1{font-size:17px}.logo{width:42px;height:42px}.hero{padding-top:12px}.hero-stats{width:100%}.practice-grid,.guide-grid{grid-template-columns:1fr}.panel{padding:14px;border-radius:16px}.editor{min-height:245px;padding:12px;font-size:12px}.header-actions button{padding:8px 10px}.hide-mobile{display:none}}
 </style>
 </head>
 <body>
 <div class="shell">
-<header>
-  <div class="brand"><div class="logo">⌘</div><div><h1>Forhad SQL Playground</h1><p>SQL Learning Lab · HSC ICT & Beyond</p></div></div>
-  <div class="header-actions"><button class="subtle" id="themeBtn" aria-label="Change theme" title="Change theme">☀️</button><button class="primary" id="installBtn" hidden>Install App</button></div>
-</header>
-<section class="hero">
-  <div class="hero-row">
-    <div><div class="eyebrow">LEARN · WRITE · EXECUTE</div><h2>Your personal <span>SQL Lab.</span></h2><p>এক জায়গায় SQL লিখো, Run করো, ফলাফল দেখো এবং HSC ICT-এর প্রস্তুতি নাও।</p></div>
-    <div class="hero-stats"><div class="mini-stat"><b id="heroEngine">●</b> SQL Engine</div><div class="mini-stat"><b>Local</b> Database</div><div class="mini-stat"><b>01</b> Learning Lab</div></div>
-  </div>
-</section>
-<nav aria-label="Main navigation">
-  <button class="active" data-page="playground">⌨️ Playground</button>
-  <button data-page="practice">🎓 HSC Practice</button>
-  <button data-page="guide">📘 SQL Guide</button>
-  <button data-page="about">✦ About</button>
-</nav>
+<header><div class="brand"><div class="logo">⌘</div><div><h1>Forhad SQL Playground</h1><p>SQL Learning Lab · HSC ICT & Beyond</p></div></div><div class="header-actions"><button class="subtle" id="themeBtn" aria-label="Change theme">☀️</button><button class="primary" id="installBtn" hidden>Install App</button></div></header>
+<section class="hero"><div class="hero-row"><div><div class="eyebrow">LEARN · WRITE · EXECUTE</div><h2>Your personal <span>SQL Lab.</span></h2><p>এক জায়গায় SQL লিখো, Run করো, ফলাফল দেখো এবং HSC ICT-এর প্রস্তুতি নাও।</p></div><div class="hero-stats"><div class="mini-stat"><b id="heroEngine">●</b> SQL Engine</div><div class="mini-stat"><b>Local</b> Database</div><div class="mini-stat"><b>02</b> Learning Lab</div></div></div></section>
+<nav aria-label="Main navigation"><button class="active" data-page="playground">⌨️ Playground</button><button data-page="practice">🎓 HSC Practice</button><button data-page="guide">📘 SQL Guide</button><button data-page="about">✦ About</button></nav>
 <main>
-<section class="page active" id="page-playground">
-  <div class="layout">
-    <div>
-      <div class="panel">
-        <div class="panel-head"><div class="panel-title">SQL Editor</div><span class="pill" id="engineBadge">Connecting…</span></div>
-        <textarea class="editor" id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="SQL editor">CREATE TABLE IF NOT EXISTS Patient(
-  Name VARCHAR(50) NOT NULL,
-  Gender VARCHAR(10) NOT NULL,
-  Age INT NOT NULL,
-  Blood VARCHAR(5) NOT NULL,
-  Contact VARCHAR(20) NOT NULL
-);
-
-INSERT INTO Patient(Name, Gender, Age, Blood, Contact)
-VALUES
-('Zahid', 'Male', 45, 'O+', '02918205'),
-('Sabina', 'Female', 50, 'B+', '02918305'),
-('Malek', 'Male', 60, 'AB+', '02918504'),
-('Rahim', 'Male', 35, 'O+', '02918702'),
-('Anika', 'Female', 25, 'O+', '02918901');
-
-SELECT * FROM Patient;</textarea>
-        <div class="toolbar"><button class="primary" id="runBtn" disabled>▶ Run Query</button><button id="loadBtn">↻ Load Patient Example</button><button id="clearBtn">Clear Editor</button></div>
-        <div class="toolbar"><button class="small" id="resetBtn">Reset Database</button><button class="small" id="copyBtn">Copy SQL</button><button class="small" id="historyBtn">Query History</button><span class="tiny" style="align-self:center">Shortcut: Ctrl + Enter</span></div>
-        <p class="hint">একাধিক SQL command একসঙ্গে চালাতে পারো। প্রতিটি command-এর শেষে <code>;</code> দাও। Database এই browser-এ সংরক্ষিত থাকবে।</p>
-        <div class="status" id="status" role="status">SQL Engine প্রস্তুত হচ্ছে… প্রথমবার Internet connection প্রয়োজন।</div>
-      </div>
-      <div class="panel output-panel">
-        <div class="panel-head"><div class="panel-title">Query Output</div><span class="pill" id="resultCount">No results yet</span></div>
-        <div id="output" class="output-empty">তোমার Query-এর ফলাফল এখানে দেখা যাবে।</div>
-        <div id="historyPanel" hidden style="margin-top:14px"><div class="panel-head"><strong class="tiny">Recent Queries</strong><button class="small" id="clearHistoryBtn">Clear History</button></div><div id="historyList" class="table-list"></div></div>
-      </div>
-    </div>
-    <aside>
-      <div class="panel">
-        <div class="panel-head"><div class="panel-title">Workspace Overview</div><span class="pill ready">Browser DB</span></div>
-        <div class="stats"><div class="stat"><span>Engine</span><b id="engineStat">—</b></div><div class="stat"><span>Rows returned</span><b id="rowStat">0</b></div></div>
-        <p class="hint">তোমার Database এই browser-এ থাকে। অন্য device-এ নিজে থেকে sync হয় না।</p>
-      </div>
-      <div class="panel">
-        <div class="panel-title">Quick Actions</div>
-        <div class="quick-list">
-          <button class="quick" data-snippet="select">SELECT <span>টেবিলের তথ্য দেখা</span></button>
-          <button class="quick" data-snippet="where">WHERE <span>শর্ত অনুযায়ী তথ্য খোঁজা</span></button>
-          <button class="quick" data-snippet="sort">ORDER BY <span>তথ্য সাজানো</span></button>
-          <button class="quick" data-snippet="update">UPDATE <span>তথ্য পরিবর্তন</span></button>
-          <button class="quick" data-snippet="delete">DELETE <span>নির্বাচিত তথ্য মুছে ফেলা</span></button>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><div class="panel-title">Your Tables</div><button class="small" id="refreshTables">Refresh</button></div>
-        <input id="tableSearch" type="search" placeholder="Search table..." aria-label="Search tables" style="width:100%;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);font:inherit">
-        <div id="tableList" class="table-list"><div class="tiny">Engine চালু হলে Table দেখা যাবে।</div></div>
-      </div>
-    </aside>
-  </div>
-</section>
-<section class="page" id="page-practice">
-  <div class="panel">
-    <div class="eyebrow">HSC ICT · CHAPTER 06</div><h2 class="section-heading">Practice Arena</h2><p class="section-intro">একটি topic বেছে নাও। Load চাপলে Query Editor-এ চলে যাবে। তারপর নিজে Run করো।</p>
-    <div class="practice-grid" id="practiceGrid"></div>
-  </div>
-  <div class="panel">
-    <div class="panel-head"><div><div class="panel-title">SQL Quick MCQ</div><div class="tiny">একটি প্রশ্নের উত্তর নির্বাচন করো</div></div><span class="pill" id="mcqProgress">Question 1 / 5</span></div>
-    <div id="mcqArea"></div>
-  </div>
-</section>
-<section class="page" id="page-guide">
-  <div class="panel">
-    <div class="eyebrow">REFERENCE DESK</div><h2 class="section-heading">SQL Quick Guide</h2><p class="section-intro">প্রয়োজনীয় SQL command-এর ছোট reference।</p>
-    <div class="guide-grid" id="guideGrid"></div>
-    <p class="hint">মনে রাখবে: UPDATE বা DELETE করার আগে WHERE condition ঠিক আছে কি না দেখে নেবে। WHERE ছাড়া দিলে পুরো টেবিলের অনেক বা সব row প্রভাবিত হতে পারে।</p>
-  </div>
-</section>
-<section class="page" id="page-about">
-  <div class="panel">
-    <div class="eyebrow">BUILT FOR LEARNING</div><h2 class="section-heading">Forhad SQL Playground</h2>
-    <p>একটি browser-based SQL learning lab, HSC ICT শিক্ষার্থী এবং SQL অনুশীলনকারীদের জন্য।</p>
-    <div class="stats"><div class="stat"><span>Database Engine</span><b>SQLite</b></div><div class="stat"><span>Platform</span><b>Web + PWA</b></div></div>
-    <p class="hint">Powered by sql.js. এটি একটি শিক্ষামূলক playground; production database server নয়। Database তোমার browser-এর local storage-এ সংরক্ষিত হয়।</p>
-    <p><span class="pill">Version 2.1</span> <span class="pill">Mobile Friendly</span> <span class="pill">Learning Lab</span></p>
-  </div>
-</section>
-<div class="footer">Forhad SQL Playground · Build skills one query at a time.</div>
-</main>
-</div>
-<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal"><div class="modal-head"><strong id="modalTitle">Table details</strong><button class="small" id="closeModal">Close</button></div><div id="modalBody"></div></div>
-</div>
+<section class="page active" id="page-playground"><div class="layout"><div>
+<div class="panel"><div class="panel-head"><div class="panel-title">SQL Editor</div><span class="pill" id="engineBadge">Connecting…</span></div>
+<textarea class="editor" id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="SQL editor"></textarea>
+<div class="toolbar"><button class="primary" id="runBtn" disabled>▶ Run Query</button><button id="loadBtn">↻ Load Patient Example</button><button id="clearBtn">Clear Editor</button></div>
+<div class="toolbar"><button class="small" id="resetBtn">Reset Database</button><button class="small" id="copyBtn">Copy SQL</button><button class="small" id="historyBtn">Query History</button><span class="tiny" style="align-self:center">Shortcut: Ctrl + Enter</span></div>
+<p class="hint">একাধিক SQL command একসঙ্গে চালাতে পারো। প্রতিটি command-এর শেষে <code>;</code> দাও। নিজের transaction command (BEGIN/COMMIT/ROLLBACK) এই Playground-এর batch editor-এ ব্যবহার করা যাবে না।</p><div class="status" id="status" role="status">SQL Engine প্রস্তুত হচ্ছে… প্রথমবার Internet connection প্রয়োজন।</div></div>
+<div class="panel"><div class="panel-head"><div class="panel-title">Query Output</div><span class="pill" id="resultCount">No results yet</span></div><div id="output" class="output-empty">তোমার Query-এর ফলাফল এখানে দেখা যাবে।</div><div id="historyPanel" hidden style="margin-top:14px"><div class="panel-head"><strong class="tiny">Recent Queries</strong><button class="small" id="clearHistoryBtn">Clear History</button></div><div id="historyList" class="table-list"></div></div></div>
+</div><aside>
+<div class="panel"><div class="panel-head"><div class="panel-title">Workspace Overview</div><span class="pill ready">Browser DB</span></div><div class="stats"><div class="stat"><span>Engine</span><b id="engineStat">—</b></div><div class="stat"><span>Rows returned</span><b id="rowStat">0</b></div></div><p class="hint">তোমার Database এই browser-এ থাকে। অন্য device-এ নিজে থেকে sync হয় না।</p></div>
+<div class="panel"><div class="panel-title">Quick Actions</div><div class="quick-list"><button class="quick" data-snippet="select">SELECT <span>টেবিলের তথ্য দেখা</span></button><button class="quick" data-snippet="where">WHERE <span>শর্ত অনুযায়ী তথ্য খোঁজা</span></button><button class="quick" data-snippet="sort">ORDER BY <span>তথ্য সাজানো</span></button><button class="quick" data-snippet="update">UPDATE <span>তথ্য পরিবর্তন</span></button><button class="quick" data-snippet="delete">DELETE <span>নির্বাচিত তথ্য মুছে ফেলা</span></button></div></div>
+<div class="panel"><div class="panel-head"><div class="panel-title">Your Tables</div><button class="small" id="refreshTables">Refresh</button></div><input id="tableSearch" type="search" placeholder="Search table..." aria-label="Search tables" style="width:100%;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text)"><div id="tableList" class="table-list"><div class="tiny">Engine চালু হলে Table দেখা যাবে।</div></div></div>
+</aside></div></section>
+<section class="page" id="page-practice"><div class="panel"><div class="eyebrow">HSC ICT · CHAPTER 06</div><h2 class="section-heading">Practice Arena</h2><p class="section-intro">একটি topic বেছে নাও। Load চাপলে Query Editor-এ চলে যাবে। তারপর নিজে Run করো।</p><div class="practice-grid" id="practiceGrid"></div></div><div class="panel"><div class="panel-head"><div><div class="panel-title">SQL Quick MCQ</div><div class="tiny">একটি প্রশ্নের উত্তর নির্বাচন করো</div></div><span class="pill" id="mcqProgress">Question 1 / 5</span></div><div id="mcqArea"></div></div></section>
+<section class="page" id="page-guide"><div class="panel"><div class="eyebrow">REFERENCE DESK</div><h2 class="section-heading">SQL Quick Guide</h2><p class="section-intro">প্রয়োজনীয় SQL command-এর ছোট reference।</p><div class="guide-grid" id="guideGrid"></div><p class="hint">মনে রাখবে: UPDATE বা DELETE করার আগে WHERE condition ঠিক আছে কি না দেখে নেবে। WHERE ছাড়া দিলে পুরো টেবিলের অনেক বা সব row প্রভাবিত হতে পারে।</p></div></section>
+<section class="page" id="page-about"><div class="panel"><div class="eyebrow">BUILT FOR LEARNING</div><h2 class="section-heading">Forhad SQL Playground</h2><p>একটি browser-based SQL learning lab, HSC ICT শিক্ষার্থী এবং SQL অনুশীলনকারীদের জন্য।</p><div class="stats"><div class="stat"><span>Database Engine</span><b>SQLite</b></div><div class="stat"><span>Platform</span><b>Web + PWA</b></div></div><p class="hint">Powered by sql.js. এটি একটি শিক্ষামূলক playground; production database server নয়। Database তোমার browser-এর local storage-এ সংরক্ষিত হয়।</p><p><span class="pill">Version 2.2</span> <span class="pill">Mobile Friendly</span> <span class="pill">Learning Lab</span></p></div></section>
+<div class="footer">Forhad SQL Playground · Build skills one query at a time.</div></main></div>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><strong id="modalTitle">Table details</strong><button class="small" id="closeModal">Close</button></div><div id="modalBody"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
 <script>
 'use strict';
-const $ = id => document.getElementById(id);
-const STORE = 'forhad_sql_playground_db_v2';
-const THEME = 'forhad_sql_theme';
-let db = null, SQL = null, installPrompt = null;
-let lastRows = 0;
-const HISTORY_KEY = 'forhad_sql_query_history_v21';
-let queryHistory = [];
-
-const patientSQL = `CREATE TABLE IF NOT EXISTS Patient(
-  Name VARCHAR(50) NOT NULL,
-  Gender VARCHAR(10) NOT NULL,
-  Age INT NOT NULL,
-  Blood VARCHAR(5) NOT NULL,
-  Contact VARCHAR(20) NOT NULL
+const $=id=>document.getElementById(id);
+const STORE='forhad_sql_playground_db_v2',THEME='forhad_sql_theme',HISTORY_KEY='forhad_sql_query_history_v22';
+let db=null,SQL=null,installPrompt=null,lastRows=0,queryHistory=[];
+const patientSQL=`CREATE TABLE IF NOT EXISTS Patient(
+ Name VARCHAR(50) NOT NULL, Gender VARCHAR(10) NOT NULL, Age INT NOT NULL,
+ Blood VARCHAR(5) NOT NULL, Contact VARCHAR(20) NOT NULL
 );
-
-INSERT INTO Patient(Name, Gender, Age, Blood, Contact)
-SELECT 'Zahid', 'Male', 45, 'O+', '02918205'
-WHERE NOT EXISTS (SELECT 1 FROM Patient WHERE Name = 'Zahid');
-
-INSERT INTO Patient(Name, Gender, Age, Blood, Contact)
-SELECT 'Sabina', 'Female', 50, 'B+', '02918305'
-WHERE NOT EXISTS (SELECT 1 FROM Patient WHERE Name = 'Sabina');
-
-INSERT INTO Patient(Name, Gender, Age, Blood, Contact)
-SELECT 'Malek', 'Male', 60, 'AB+', '02918504'
-WHERE NOT EXISTS (SELECT 1 FROM Patient WHERE Name = 'Malek');
-
-INSERT INTO Patient(Name, Gender, Age, Blood, Contact)
-SELECT 'Rahim', 'Male', 35, 'O+', '02918702'
-WHERE NOT EXISTS (SELECT 1 FROM Patient WHERE Name = 'Rahim');
-
-INSERT INTO Patient(Name, Gender, Age, Blood, Contact)
-SELECT 'Anika', 'Female', 25, 'O+', '02918901'
-WHERE NOT EXISTS (SELECT 1 FROM Patient WHERE Name = 'Anika');
-
+INSERT INTO Patient(Name,Gender,Age,Blood,Contact)
+SELECT 'Zahid','Male',45,'O+','02918205' WHERE NOT EXISTS(SELECT 1 FROM Patient WHERE Name='Zahid');
+INSERT INTO Patient(Name,Gender,Age,Blood,Contact)
+SELECT 'Sabina','Female',50,'B+','02918305' WHERE NOT EXISTS(SELECT 1 FROM Patient WHERE Name='Sabina');
+INSERT INTO Patient(Name,Gender,Age,Blood,Contact)
+SELECT 'Malek','Male',60,'AB+','02918504' WHERE NOT EXISTS(SELECT 1 FROM Patient WHERE Name='Malek');
+INSERT INTO Patient(Name,Gender,Age,Blood,Contact)
+SELECT 'Rahim','Male',35,'O+','02918702' WHERE NOT EXISTS(SELECT 1 FROM Patient WHERE Name='Rahim');
+INSERT INTO Patient(Name,Gender,Age,Blood,Contact)
+SELECT 'Anika','Female',25,'O+','02918901' WHERE NOT EXISTS(SELECT 1 FROM Patient WHERE Name='Anika');
 SELECT * FROM Patient;`;
-
-const snippets = {
- select:'SELECT * FROM Patient;\n\nSELECT Name, Age, Blood FROM Patient;',
- where:'SELECT * FROM Patient WHERE Age > 40;',
- sort:'SELECT * FROM Patient ORDER BY Age DESC;',
- update:"UPDATE Patient SET Age = 46 WHERE Name = 'Zahid';\nSELECT * FROM Patient;",
- delete:"DELETE FROM Patient WHERE Name = 'Anika';\nSELECT * FROM Patient;"
-};
-const practiceItems = [
- ['Create Table','নতুন Patient টেবিল তৈরি করো।',"CREATE TABLE IF NOT EXISTS Patient (Name VARCHAR(50), Gender VARCHAR(10), Age INT, Blood VARCHAR(5), Contact VARCHAR(20));"],
- ['Insert Data','একজন নতুন Patient-এর তথ্য যোগ করো।',"INSERT INTO Patient (Name, Gender, Age, Blood, Contact) VALUES ('Nila', 'Female', 28, 'A+', '02918001');"],
- ['Select All','সব Patient-এর তথ্য দেখাও।','SELECT * FROM Patient;'],
- ['WHERE Condition','যাদের বয়স ৪০-এর বেশি তাদের দেখাও।','SELECT * FROM Patient WHERE Age > 40;'],
- ['ORDER BY','বয়স বেশি থেকে কম সাজাও।','SELECT * FROM Patient ORDER BY Age DESC;'],
- ['UPDATE','Zahid-এর বয়স পরিবর্তন করো।',"UPDATE Patient SET Age = 46 WHERE Name = 'Zahid';"],
- ['DELETE','Anika-এর রেকর্ড মুছে ফেলো।',"DELETE FROM Patient WHERE Name = 'Anika';"],
- ['COUNT','মোট Patient সংখ্যা বের করো।','SELECT COUNT(*) AS Total_Patients FROM Patient;']
+const starterSQL=`CREATE TABLE IF NOT EXISTS Patient(
+ Name VARCHAR(50) NOT NULL, Gender VARCHAR(10) NOT NULL, Age INT NOT NULL,
+ Blood VARCHAR(5) NOT NULL, Contact VARCHAR(20) NOT NULL
+);
+INSERT INTO Patient(Name,Gender,Age,Blood,Contact)
+SELECT 'Zahid','Male',45,'O+','02918205' WHERE NOT EXISTS(SELECT 1 FROM Patient WHERE Name='Zahid');
+INSERT INTO Patient(Name,Gender,Age,Blood,Contact)
+SELECT 'Sabina','Female',50,'B+','02918305' WHERE NOT EXISTS(SELECT 1 FROM Patient WHERE Name='Sabina');
+INSERT INTO Patient(Name,Gender,Age,Blood,Contact)
+SELECT 'Malek','Male',60,'AB+','02918504' WHERE NOT EXISTS(SELECT 1 FROM Patient WHERE Name='Malek');
+INSERT INTO Patient(Name,Gender,Age,Blood,Contact)
+SELECT 'Rahim','Male',35,'O+','02918702' WHERE NOT EXISTS(SELECT 1 FROM Patient WHERE Name='Rahim');
+INSERT INTO Patient(Name,Gender,Age,Blood,Contact)
+SELECT 'Anika','Female',25,'O+','02918901' WHERE NOT EXISTS(SELECT 1 FROM Patient WHERE Name='Anika');
+SELECT * FROM Patient;`;
+$('sql').value=starterSQL;
+const snippets={select:'SELECT * FROM Patient;\nSELECT Name, Age, Blood FROM Patient;',where:'SELECT * FROM Patient WHERE Age > 40;',sort:'SELECT * FROM Patient ORDER BY Age DESC;',update:"UPDATE Patient SET Age=46 WHERE Name='Zahid';\nSELECT * FROM Patient;",delete:"DELETE FROM Patient WHERE Name='Anika';\nSELECT * FROM Patient;"};
+const practiceItems=[
+['Create Table','নতুন Patient টেবিল তৈরি করো।','CREATE TABLE IF NOT EXISTS Patient (Name VARCHAR(50), Gender VARCHAR(10), Age INT, Blood VARCHAR(5), Contact VARCHAR(20));'],
+['Insert Data','একজন নতুন Patient-এর তথ্য যোগ করো।',"INSERT INTO Patient (Name,Gender,Age,Blood,Contact) VALUES ('Nila','Female',28,'A+','02918001');"],
+['Select All','সব Patient-এর তথ্য দেখাও।','SELECT * FROM Patient;'],['WHERE Condition','যাদের বয়স ৪০-এর বেশি তাদের দেখাও।','SELECT * FROM Patient WHERE Age > 40;'],['ORDER BY','বয়স বেশি থেকে কম সাজাও।','SELECT * FROM Patient ORDER BY Age DESC;'],['UPDATE','Zahid-এর বয়স পরিবর্তন করো।',"UPDATE Patient SET Age=46 WHERE Name='Zahid';"],['DELETE','Anika-এর রেকর্ড মুছে ফেলো।',"DELETE FROM Patient WHERE Name='Anika';"],['COUNT','মোট Patient সংখ্যা বের করো।','SELECT COUNT(*) AS Total_Patients FROM Patient;']];
+const guideItems=[['CREATE TABLE','টেবিল তৈরি',`CREATE TABLE Student (\n ID INT,\n Name VARCHAR(40),\n GPA REAL\n);`],['INSERT INTO','নতুন তথ্য যোগ',`INSERT INTO Student (ID,Name,GPA)\nVALUES (101,'Nila',4.80);`],['SELECT','তথ্য দেখা','SELECT * FROM Student;\nSELECT Name,GPA FROM Student;'],['WHERE','শর্ত প্রয়োগ','SELECT * FROM Student\nWHERE GPA >= 4.00;'],['ORDER BY','তথ্য সাজানো','SELECT * FROM Student\nORDER BY GPA DESC;'],['UPDATE','তথ্য পরিবর্তন','UPDATE Student SET GPA=5.00\nWHERE ID=101;'],['DELETE','তথ্য মুছে ফেলা','DELETE FROM Student WHERE ID=101;'],['COUNT','রেকর্ড গণনা','SELECT COUNT(*) AS Total FROM Student;']];
+const mcqs=[
+{q:'SQL-এ টেবিলের সব কলাম দেখার জন্য কোনটি ব্যবহার করা হয়?',a:['SELECT ALL','SELECT *','SHOW TABLE','DISPLAY'],correct:1,why:'SELECT * ব্যবহার করলে টেবিলের সব কলাম দেখা যায়।'},
+{q:'নতুন Table তৈরি করার Command কোনটি?',a:['MAKE TABLE','NEW TABLE','CREATE TABLE','INSERT TABLE'],correct:2,why:'CREATE TABLE দিয়ে নতুন টেবিল তৈরি করা হয়।'},
+{q:'নির্দিষ্ট শর্ত অনুযায়ী তথ্য খুঁজতে কোনটি লাগে?',a:['WHERE','ORDER BY','VALUES','SET'],correct:0,why:'WHERE condition দিয়ে নির্দিষ্ট শর্ত অনুযায়ী row নির্বাচন করা হয়।'},
+{q:'তথ্য বড় থেকে ছোট সাজাতে কোনটি ব্যবহার করবে?',a:['ASC','DESC','GROUP','DISTINCT'],correct:1,why:'DESC মানে descending বা বড় থেকে ছোট ক্রম।'},
+{q:'টেবিলে নতুন রেকর্ড যোগ করার Command কোনটি?',a:['UPDATE','ALTER','INSERT INTO','DELETE'],correct:2,why:'INSERT INTO দিয়ে নতুন row বা record যোগ করা হয়。'}
 ];
-const guideItems = [
- ['CREATE TABLE','টেবিল তৈরি',`CREATE TABLE Student (\n  ID INT,\n  Name VARCHAR(40),\n  GPA REAL\n);`],
- ['INSERT INTO','নতুন তথ্য যোগ',`INSERT INTO Student (ID, Name, GPA)\nVALUES (101, 'Nila', 4.80);`],
- ['SELECT','তথ্য দেখা',`SELECT * FROM Student;\nSELECT Name, GPA FROM Student;`],
- ['WHERE','শর্ত প্রয়োগ',`SELECT * FROM Student\nWHERE GPA >= 4.00;`],
- ['ORDER BY','তথ্য সাজানো',`SELECT * FROM Student\nORDER BY GPA DESC;`],
- ['UPDATE','তথ্য পরিবর্তন',`UPDATE Student\nSET GPA = 5.00\nWHERE ID = 101;`],
- ['DELETE','তথ্য মুছে ফেলা',`DELETE FROM Student\nWHERE ID = 101;`],
- ['COUNT','রেকর্ড গণনা',`SELECT COUNT(*) AS Total\nFROM Student;`]
-];
-const mcqs = [
- {q:'SQL-এ টেবিলের সব কলাম দেখার জন্য কোনটি ব্যবহার করা হয়?',a:['SELECT ALL','SELECT *','SHOW TABLE','DISPLAY'],correct:1,why:'SELECT * ব্যবহার করলে টেবিলের সব কলাম দেখা যায়।'},
- {q:'নতুন Table তৈরি করার Command কোনটি?',a:['MAKE TABLE','NEW TABLE','CREATE TABLE','INSERT TABLE'],correct:2,why:'CREATE TABLE দিয়ে নতুন টেবিল তৈরি করা হয়।'},
- {q:'নির্দিষ্ট শর্ত অনুযায়ী তথ্য খুঁজতে কোনটি লাগে?',a:['WHERE','ORDER BY','VALUES','SET'],correct:0,why:'WHERE condition দিয়ে নির্দিষ্ট শর্ত অনুযায়ী row নির্বাচন করা হয়।'},
- {q:'তথ্য বড় থেকে ছোট সাজাতে কোনটি ব্যবহার করবে?',a:['ASC','DESC','GROUP','DISTINCT'],correct:1,why:'DESC মানে descending বা বড় থেকে ছোট ক্রম।'},
- {q:'টেবিলে নতুন রেকর্ড যোগ করার Command কোনটি?',a:['UPDATE','ALTER','INSERT INTO','DELETE'],correct:2,why:'INSERT INTO দিয়ে নতুন row বা record যোগ করা হয়।'}
-];
-let mcqIndex=0, mcqScore=0, mcqAnswered=false, mcqWrong=[];
-
-function status(message,type=''){ $('status').textContent=message; $('status').className='status '+type; }
-function saveDatabase(){
- if(!db) return false;
- try{
-  const bytes = db.export();
-  localStorage.setItem(STORE, JSON.stringify(Array.from(bytes)));
-  return true;
- }catch(e){
-  console.warn('Database persistence failed:', e);
-  return false;
- }
-}
-function loadHistory(){
- try{
-  const saved=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');
-  queryHistory=Array.isArray(saved)?saved.filter(x=>typeof x==='string').slice(0,12):[];
- }catch(e){queryHistory=[];}
- renderHistory();
-}
-function addHistory(query){
- queryHistory.unshift(query);
- queryHistory=[...new Set(queryHistory)].slice(0,12);
- try{localStorage.setItem(HISTORY_KEY,JSON.stringify(queryHistory));}catch(e){}
- renderHistory();
-}
-function renderHistory(){
- const host=$('historyList');
- if(!host)return;
- host.replaceChildren();
- if(!queryHistory.length){
-  const empty=document.createElement('div');empty.className='tiny';empty.textContent='এখনো কোনো query history নেই।';host.append(empty);return;
- }
- queryHistory.forEach(query=>{
-  const row=document.createElement('div');row.className='table-item';
-  const label=document.createElement('button');label.className='history-query subtle';label.textContent=query;label.title=query;
-  label.onclick=()=>loadSQL(query);
-  const actions=document.createElement('div');actions.className='history-actions';
-  const run=document.createElement('button');run.className='small';run.textContent='Load';run.onclick=()=>loadSQL(query);
-  actions.append(run);row.append(label,actions);host.append(row);
- });
-}
-function refreshTableList(){
- const host=$('tableList');host.replaceChildren();
- if(!db){host.textContent='Database unavailable';return;}
- try{
-  const res=db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name;");
-  const names=res.length?res[0].values.map(r=>r[0]):[];
-  if(!names.length){host.innerHTML='<div class="tiny">এখনো কোনো Table তৈরি হয়নি।</div>';return;}
-  const filter=($('tableSearch')?.value||'').trim().toLowerCase();
-  const filtered=names.filter(name=>name.toLowerCase().includes(filter));
-  if(!filtered.length){host.textContent=filter?'কোনো matching table পাওয়া যায়নি।':'এখনো কোনো Table তৈরি হয়নি।';return;}
-  filtered.forEach(name=>{
-   const row=document.createElement('div');row.className='table-item';
-   const code=document.createElement('code');code.textContent=name;
-   const btn=document.createElement('button');btn.className='small';btn.textContent='View';
-   btn.onclick=()=>showTable(name);
-   row.append(code,btn);host.append(row);
-  });
- }catch(e){host.textContent='Table list load হয়নি।';}
-}
-function showTable(name){
- try{
-  const safe=name.replaceAll('"','""');
-  const info=db.exec(`PRAGMA table_info("${safe}");`);
-  const data=db.exec(`SELECT * FROM "${safe}" LIMIT 100;`);
-  const body=$('modalBody');body.replaceChildren();
-  const note=document.createElement('p');note.className='tiny';note.textContent='প্রথম ১০০টি row দেখানো হচ্ছে।';body.append(note);
-  if(info.length){
-   const heading=document.createElement('h4');heading.textContent='Columns';body.append(heading);
-   const p=document.createElement('p');p.textContent=info[0].values.map(r=>r[1]+' ('+r[2]+')').join(' · ');body.append(p);
-  }
-  if(data.length) renderTable(body,data[0].columns,data[0].values);
-  else body.append(document.createTextNode('এই Table-এ কোনো row নেই।'));
-  $('modalTitle').textContent='Table: '+name;$('modalBackdrop').classList.add('show');
- }catch(e){status('Table দেখা যায়নি: '+e.message,'err');}
-}
-function renderTable(container,columns,values){
- const wrap=document.createElement('div');wrap.className='table-wrap';
- const table=document.createElement('table'),thead=document.createElement('thead'),trh=document.createElement('tr');
- columns.forEach(c=>{const th=document.createElement('th');th.textContent=c;trh.append(th);});
- thead.append(trh);table.append(thead);
- const tbody=document.createElement('tbody');
- values.forEach(row=>{const tr=document.createElement('tr');row.forEach(v=>{const td=document.createElement('td');td.textContent=v===null?'NULL':String(v);tr.append(td);});tbody.append(tr);});
- table.append(tbody);wrap.append(table);container.append(wrap);
-}
-function showResults(results){
- const out=$('output');out.replaceChildren();let total=0;
- if(!results.length){out.className='output-empty';out.textContent='Command সফলভাবে execute হয়েছে। কোনো result table নেই।';$('resultCount').textContent='Command success';$('rowStat').textContent='0';lastRows=0;return;}
- results.forEach((result,i)=>{
-  const block=document.createElement('div');block.className='result-block';
-  const label=document.createElement('div');label.className='result-label';label.textContent='Result '+(i+1)+' · '+result.values.length+' row(s)';
-  block.append(label);renderTable(block,result.columns,result.values);out.append(block);total+=result.values.length;
- });
- out.className='';$('resultCount').textContent=total+' row(s) returned';$('rowStat').textContent=String(total);lastRows=total;
-}
-function runQuery(){
- if(!db)return;
- const query=$('sql').value.trim();
- if(!query){status('আগে SQL Query লেখো।','err');return;}
- let began=false, committed=false;
- try{
-  // Keep each submitted batch atomic. Explicit transaction commands inside
-  // the editor are not supported by this wrapper.
-  db.run('BEGIN TRANSACTION;');began=true;
-  const results=db.exec(query);
-  db.run('COMMIT;');committed=true;began=false;
-
-  showResults(results);
-  refreshTableList();
-  addHistory(query);
-
-  if(saveDatabase()){
-   status('Query সফলভাবে execute এবং save হয়েছে।','ok');
-  }else{
-   status('Query execute হয়েছে, কিন্তু browser storage-এ save হয়নি। Page refresh করলে এই পরিবর্তন হারিয়ে যেতে পারে।','err');
-  }
- }catch(e){
-  if(began&&!committed){try{db.run('ROLLBACK;');}catch(_){}}
-  status('SQL Error: '+e.message,'err');
-  $('output').className='output-empty';
-  $('output').textContent='Query-তে সমস্যা হয়েছে। Error message দেখে SQL ঠিক করে আবার চেষ্টা করো।';
-  $('resultCount').textContent='Query failed';$('rowStat').textContent='0';lastRows=0;
-  refreshTableList();
- }
-}
-async function init(){
- try{
-  if(!window.initSqlJs)throw new Error('SQL library load হয়নি। Internet connection দেখে refresh করো।');
-  SQL=await initSqlJs({locateFile:file=>'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+file});
-  const saved=localStorage.getItem(STORE);
-  const oldSaved=localStorage.getItem('forhad_sql_playground_db_v1');
-  if(saved){
-   try{db=new SQL.Database(new Uint8Array(JSON.parse(saved)));}
-   catch(e){db=new SQL.Database();status('আগের Database পড়া যায়নি; নতুন Database শুরু হয়েছে।','err');}
-  }else if(oldSaved){
-   try{
-    db=new SQL.Database(new Uint8Array(JSON.parse(oldSaved)));
-    status('আগের v1 Database পাওয়া গেছে এবং v2-তে আনা হয়েছে।','ok');
-   }catch(e){db=new SQL.Database();status('পুরোনো Database পড়া যায়নি; নতুন Database শুরু হয়েছে।','err');}
-  }else db=new SQL.Database();
-  $('engineBadge').textContent='SQLite Ready';$('engineBadge').classList.add('ready');
-  $('engineStat').textContent='Ready';$('heroEngine').textContent='●';$('runBtn').disabled=false;
-  if(!localStorage.getItem(STORE))saveDatabase();
-  refreshTableList();
-  if(!$('status').classList.contains('err'))status('Ready! SQL লিখে Run Query চাপো।','ok');
- }catch(e){$('engineBadge').textContent='Engine Offline';$('engineStat').textContent='Offline';$('heroEngine').textContent='○';status(e.message,'err');}
-}
+let mcqIndex=0,mcqScore=0,mcqAnswered=false,mcqWrong=[];
+function status(msg,type=''){ $('status').textContent=msg;$('status').className='status '+type; }
+function saveDatabase(){if(!db)return false;try{localStorage.setItem(STORE,JSON.stringify(Array.from(db.export())));return true;}catch(e){console.warn('Save failed',e);return false;}}
+function loadHistory(){try{const x=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');queryHistory=Array.isArray(x)?x.filter(v=>typeof v==='string').slice(0,12):[];}catch(e){queryHistory=[];}renderHistory();}
+function addHistory(q){queryHistory=[q,...queryHistory.filter(x=>x!==q)].slice(0,12);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(queryHistory));}catch(e){}renderHistory();}
+function renderHistory(){const host=$('historyList');host.replaceChildren();if(!queryHistory.length){const p=document.createElement('div');p.className='tiny';p.textContent='এখনো কোনো query history নেই।';host.append(p);return;}queryHistory.forEach(q=>{const row=document.createElement('div');row.className='table-item';const label=document.createElement('button');label.className='history-query subtle';label.textContent=q;label.title=q;label.onclick=()=>loadSQL(q);const load=document.createElement('button');load.className='small';load.textContent='Load';load.onclick=()=>loadSQL(q);row.append(label,load);host.append(row);});}
+function refreshTableList(){const host=$('tableList');host.replaceChildren();if(!db){host.textContent='Database unavailable';return;}try{const r=db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name");const names=r.length?r[0].values.map(x=>String(x[0])):[];const term=($('tableSearch').value||'').trim().toLowerCase();const list=names.filter(n=>n.toLowerCase().includes(term));if(!list.length){host.textContent=names.length?'কোনো matching table পাওয়া যায়নি।':'এখনো কোনো Table তৈরি হয়নি।';return;}list.forEach(n=>{const row=document.createElement('div');row.className='table-item';const c=document.createElement('code');c.textContent=n;const b=document.createElement('button');b.className='small';b.textContent='View';b.onclick=()=>showTable(n);row.append(c,b);host.append(row);});}catch(e){host.textContent='Table list load হয়নি।';}}
+function renderTable(container,cols,rows){const wrap=document.createElement('div');wrap.className='table-wrap';const t=document.createElement('table'),thd=document.createElement('thead'),tr=document.createElement('tr');cols.forEach(c=>{const th=document.createElement('th');th.textContent=c;tr.append(th);});thd.append(tr);t.append(thd);const body=document.createElement('tbody');rows.forEach(row=>{const line=document.createElement('tr');row.forEach(v=>{const td=document.createElement('td');td.textContent=v===null?'NULL':String(v);line.append(td);});body.append(line);});t.append(body);wrap.append(t);container.append(wrap);}
+function showTable(name){try{const safe=name.replaceAll('"','""'),info=db.exec(`PRAGMA table_info("${safe}")`),data=db.exec(`SELECT * FROM "${safe}" LIMIT 100`),body=$('modalBody');body.replaceChildren();const note=document.createElement('p');note.className='tiny';note.textContent='প্রথম ১০০টি row দেখানো হচ্ছে।';body.append(note);if(info.length){const h=document.createElement('h4');h.textContent='Columns';body.append(h);const p=document.createElement('p');p.textContent=info[0].values.map(r=>r[1]+' ('+r[2]+')').join(' · ');body.append(p);}if(data.length)renderTable(body,data[0].columns,data[0].values);else body.append(document.createTextNode('এই Table-এ কোনো row নেই।'));$('modalTitle').textContent='Table: '+name;$('modalBackdrop').classList.add('show');}catch(e){status('Table দেখা যায়নি: '+e.message,'err');}}
+function showResults(results){const out=$('output');out.replaceChildren();let total=0;if(!results.length){out.className='output-empty';out.textContent='Command সফলভাবে execute হয়েছে। কোনো result table নেই।';$('resultCount').textContent='Command success';$('rowStat').textContent='0';lastRows=0;return;}results.forEach((r,i)=>{const block=document.createElement('div');block.className='result-block';const label=document.createElement('div');label.className='result-label';label.textContent=`Result ${i+1} · ${r.values.length} row(s)`;block.append(label);renderTable(block,r.columns,r.values);out.append(block);total+=r.values.length;});out.className='';$('resultCount').textContent=total+' row(s) returned';$('rowStat').textContent=String(total);lastRows=total;}
+function hasTransactionControl(sql){return /(^|;)\s*(BEGIN(?:\s+(?:DEFERRED|IMMEDIATE|EXCLUSIVE))?|COMMIT|END|ROLLBACK|SAVEPOINT|RELEASE)\b/i.test(sql);}
+function runQuery(){if(!db)return;const query=$('sql').value.trim();if(!query){status('আগে SQL Query লেখো।','err');return;}if(hasTransactionControl(query)){status('এই editor নিজে থেকেই transaction পরিচালনা করে। তাই BEGIN, COMMIT, END, ROLLBACK, SAVEPOINT বা RELEASE command আলাদাভাবে চালানো যাবে না।','err');return;}
+let began=false;try{db.run('BEGIN TRANSACTION');began=true;const results=db.exec(query);db.run('COMMIT');began=false;showResults(results);refreshTableList();addHistory(query);if(saveDatabase())status('Query সফলভাবে execute এবং save হয়েছে।','ok');else status('Query execute হয়েছে, কিন্তু browser storage-এ save হয়নি। Page refresh করলে পরিবর্তন হারিয়ে যেতে পারে।','warn');}
+catch(e){if(began){try{db.run('ROLLBACK');}catch(_){}}status('SQL Error: '+e.message,'err');$('output').className='output-empty';$('output').textContent='Query-তে সমস্যা হয়েছে। Error message দেখে SQL ঠিক করে আবার চেষ্টা করো।';$('resultCount').textContent='Query failed';$('rowStat').textContent='0';lastRows=0;refreshTableList();}}
+async function init(){try{if(!window.initSqlJs)throw new Error('SQL library load হয়নি। Internet connection দেখে refresh করো।');SQL=await initSqlJs({locateFile:f=>'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+f});const saved=localStorage.getItem(STORE),old=localStorage.getItem('forhad_sql_playground_db_v1');let migrated=false;if(saved){try{db=new SQL.Database(new Uint8Array(JSON.parse(saved)));}catch(e){db=new SQL.Database();status('আগের v2 Database পড়া যায়নি; নতুন Database শুরু হয়েছে।','warn');}}else if(old){try{db=new SQL.Database(new Uint8Array(JSON.parse(old)));migrated=true;}catch(e){db=new SQL.Database();status('পুরোনো Database পড়া যায়নি; নতুন Database শুরু হয়েছে।','warn');}}else db=new SQL.Database();$('engineBadge').textContent='SQLite Ready';$('engineBadge').classList.add('ready');$('engineStat').textContent='Ready';$('heroEngine').textContent='●';$('runBtn').disabled=false;if(!saved){if(saveDatabase()&&migrated)status('v1 Database সফলভাবে v2-তে migrate ও save হয়েছে।','ok');}refreshTableList();if(!$('status').classList.contains('warn')&&!migrated)status('Ready! SQL লিখে Run Query চাপো।','ok');}catch(e){$('engineBadge').textContent='Engine Offline';$('engineStat').textContent='Offline';$('heroEngine').textContent='○';status(e.message,'err');}}
 function loadSQL(code){$('sql').value=code;showPage('playground');$('sql').focus();status('Query Editor-এ লোড হয়েছে। Run Query চাপলে execute হবে।','ok');}
-function showPage(page){
- document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
-}
-function buildPractice(){
- const host=$('practiceGrid');
- practiceItems.forEach(([title,desc,code])=>{
-  const card=document.createElement('article');card.className='practice-card';
-  const h=document.createElement('h3');h.textContent=title;
-  const p=document.createElement('p');p.textContent=desc;
-  const btn=document.createElement('button');btn.textContent='Load Query →';btn.onclick=()=>loadSQL(code);
-  card.append(h,p,btn);host.append(card);
- });
-}
-function buildGuide(){
- const host=$('guideGrid');
- guideItems.forEach(([title,desc,code])=>{
-  const d=document.createElement('details');const s=document.createElement('summary');s.textContent=title+' — '+desc;
-  const pre=document.createElement('pre');pre.textContent=code;
-  const row=document.createElement('div');row.className='copy-row';const btn=document.createElement('button');btn.className='small';btn.textContent='Copy';
-  btn.onclick=()=>copyText(code,btn);row.append(btn);d.append(s,pre,row);host.append(d);
- });
-}
-function renderMCQ(){
- const item=mcqs[mcqIndex],host=$('mcqArea');host.replaceChildren();mcqAnswered=false;
- $('mcqProgress').textContent='Question '+(mcqIndex+1)+' / '+mcqs.length;
- const box=document.createElement('div');box.className='mcq';
- const q=document.createElement('h3');q.textContent=(mcqIndex+1)+'. '+item.q;box.append(q);
- const opts=document.createElement('div');opts.className='options';
- item.a.forEach((answer,i)=>{
-  const btn=document.createElement('button');btn.className='option';btn.textContent=String.fromCharCode(65+i)+'. '+answer;
-  btn.onclick=()=>{
-   if(mcqAnswered)return;mcqAnswered=true;
-   const correct=i===item.correct;if(correct)mcqScore++;else mcqWrong.push(item.q);
-   [...opts.children].forEach((b,j)=>{b.disabled=true;if(j===item.correct)b.classList.add('correct');else if(j===i)b.classList.add('wrong');});
-   const fb=document.createElement('div');fb.className='feedback';fb.textContent=(correct?'সঠিক উত্তর! ':'ভুল উত্তর। সঠিক উত্তর: '+item.a[item.correct]+'. ')+item.why;box.append(fb);
-   const next=document.createElement('button');next.className='primary';next.style.marginTop='12px';next.textContent=mcqIndex===mcqs.length-1?'See Score':'Next Question →';
-   next.onclick=()=>{if(mcqIndex<mcqs.length-1){mcqIndex++;renderMCQ();}else{host.innerHTML='';const done=document.createElement('div');done.className='mcq';done.innerHTML='<h3>Practice complete!</h3>';const score=document.createElement('p');const percent=Math.round((mcqScore/mcqs.length)*100);score.textContent='তোমার স্কোর: '+mcqScore+' / '+mcqs.length+' ('+percent+'%)';done.append(score);if(mcqWrong.length){const missed=document.createElement('div');missed.className='feedback';missed.textContent='যে প্রশ্নগুলো আবার Practice করবে: '+mcqWrong.join(' · ');done.append(missed);}const again=document.createElement('button');again.className='primary';again.textContent='Try Again';again.onclick=()=>{mcqIndex=0;mcqScore=0;mcqWrong=[];renderMCQ();};done.append(score,again);host.append(done);$('mcqProgress').textContent='Completed';}};
-   box.append(next);
-  };opts.append(btn);
- });box.append(opts);host.append(box);
-}
-async function copyText(text,button){
- try{await navigator.clipboard.writeText(text);const old=button.textContent;button.textContent='Copied ✓';setTimeout(()=>button.textContent=old,1200);}
- catch(e){status('Copy করা যায়নি। Text select করে copy করো।','err');}
-}
+function showPage(page){document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));}
+function buildPractice(){const host=$('practiceGrid');practiceItems.forEach(([title,desc,code])=>{const card=document.createElement('article');card.className='practice-card';const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=desc;const b=document.createElement('button');b.textContent='Load Query →';b.onclick=()=>loadSQL(code);card.append(h,p,b);host.append(card);});}
+async function copyText(value,button){try{await navigator.clipboard.writeText(value);const old=button.textContent;button.textContent='Copied ✓';setTimeout(()=>button.textContent=old,1200);}catch(e){status('Copy করা যায়নি। Text select করে copy করো।','err');}}
+function buildGuide(){const host=$('guideGrid');guideItems.forEach(([title,desc,code])=>{const d=document.createElement('details'),s=document.createElement('summary'),pre=document.createElement('pre'),row=document.createElement('div'),b=document.createElement('button');s.textContent=title+' — '+desc;pre.textContent=code;row.className='copy-row';b.className='small';b.textContent='Copy';b.onclick=()=>copyText(code,b);row.append(b);d.append(s,pre,row);host.append(d);});}
+function renderMCQ(){const item=mcqs[mcqIndex],host=$('mcqArea');host.replaceChildren();mcqAnswered=false;$('mcqProgress').textContent=`Question ${mcqIndex+1} / ${mcqs.length}`;const box=document.createElement('div');box.className='mcq';const q=document.createElement('h3');q.textContent=(mcqIndex+1)+'. '+item.q;box.append(q);const opts=document.createElement('div');opts.className='options';item.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+answer;b.onclick=()=>{if(mcqAnswered)return;mcqAnswered=true;const correct=i===item.correct;if(correct)mcqScore++;else mcqWrong.push({question:item.q,chosen:answer,correct:item.a[item.correct],why:item.why});[...opts.children].forEach((el,j)=>{el.disabled=true;if(j===item.correct)el.classList.add('correct');else if(j===i)el.classList.add('wrong');});const fb=document.createElement('div');fb.className='feedback';fb.textContent=(correct?'সঠিক উত্তর! ':'ভুল উত্তর। সঠিক উত্তর: '+item.a[item.correct]+'. ')+item.why;box.append(fb);const next=document.createElement('button');next.className='primary';next.style.marginTop='12px';next.textContent=mcqIndex===mcqs.length-1?'See Score':'Next Question →';next.onclick=()=>{if(mcqIndex<mcqs.length-1){mcqIndex++;renderMCQ();}else showMCQScore();};box.append(next);};opts.append(b);});box.append(opts);host.append(box);}
+function showMCQScore(){const host=$('mcqArea');host.replaceChildren();const done=document.createElement('div');done.className='mcq';const h=document.createElement('h3');h.textContent='Practice complete!';const p=document.createElement('p');const percent=Math.round(mcqScore/mcqs.length*100);p.textContent=`তোমার স্কোর: ${mcqScore} / ${mcqs.length} (${percent}%)`;done.append(h,p);if(mcqWrong.length){const title=document.createElement('h4');title.textContent='যে প্রশ্নগুলো আবার Practice করবে';done.append(title);mcqWrong.forEach(w=>{const item=document.createElement('div');item.className='feedback';item.textContent=`${w.question} তোমার উত্তর: ${w.chosen} · সঠিক উত্তর: ${w.correct} · ${w.why}`;done.append(item);});}const again=document.createElement('button');again.className='primary';again.textContent='Try Again';again.onclick=()=>{mcqIndex=0;mcqScore=0;mcqWrong=[];renderMCQ();};done.append(again);host.append(done);$('mcqProgress').textContent='Completed';}
 document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-$('runBtn').addEventListener('click',runQuery);
-$('loadBtn').addEventListener('click',()=>loadSQL(patientSQL));
-$('clearBtn').addEventListener('click',()=>{$('sql').value='';$('sql').focus();status('Editor পরিষ্কার করা হয়েছে।');});
-$('copyBtn').addEventListener('click',()=>copyText($('sql').value,$('copyBtn')));
-$('resetBtn').addEventListener('click',()=>{
- if(!confirm('এই browser-এর Forhad SQL Playground Database-এর সব Table ও Data মুছে ফেলবে। এগোবে?'))return;
- try{if(db)db.close();db=null;localStorage.removeItem(STORE);location.reload();}catch(e){status('Reset করা যায়নি: '+e.message,'err');}
-});
-$('refreshTables').addEventListener('click',refreshTableList);
-$('tableSearch').addEventListener('input',refreshTableList);
-$('historyBtn').addEventListener('click',()=>{$('historyPanel').hidden=!$('historyPanel').hidden;renderHistory();});
-$('clearHistoryBtn').addEventListener('click',()=>{queryHistory=[];try{localStorage.removeItem(HISTORY_KEY);}catch(e){}renderHistory();});
+$('runBtn').addEventListener('click',runQuery);$('loadBtn').addEventListener('click',()=>loadSQL(patientSQL));$('clearBtn').addEventListener('click',()=>{$('sql').value='';$('sql').focus();status('Editor পরিষ্কার করা হয়েছে।');});$('copyBtn').addEventListener('click',()=>copyText($('sql').value,$('copyBtn')));
+$('resetBtn').addEventListener('click',()=>{if(!confirm('এই browser-এর Database-এর সব Table ও Data মুছে ফেলবে। এগোবে?'))return;try{if(db)db.close();db=null;localStorage.removeItem(STORE);location.reload();}catch(e){status('Reset করা যায়নি: '+e.message,'err');}});
+$('refreshTables').addEventListener('click',refreshTableList);$('tableSearch').addEventListener('input',refreshTableList);$('historyBtn').addEventListener('click',()=>{$('historyPanel').hidden=!$('historyPanel').hidden;renderHistory();});$('clearHistoryBtn').addEventListener('click',()=>{queryHistory=[];try{localStorage.removeItem(HISTORY_KEY);}catch(e){}renderHistory();});
 document.querySelectorAll('[data-snippet]').forEach(b=>b.addEventListener('click',()=>loadSQL(snippets[b.dataset.snippet])));
-$('themeBtn').addEventListener('click',()=>{
- const light=document.documentElement.classList.toggle('light');
- localStorage.setItem(THEME,light?'light':'dark');$('themeBtn').textContent=light?'🌙':'☀️';
-});
-$('closeModal').addEventListener('click',()=>$('modalBackdrop').classList.remove('show'));
-$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))$('modalBackdrop').classList.remove('show');});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modalBackdrop').classList.remove('show');});
-$('sql').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runQuery();}});
+$('themeBtn').addEventListener('click',()=>{const light=document.documentElement.classList.toggle('light');try{localStorage.setItem(THEME,light?'light':'dark');}catch(e){}$('themeBtn').textContent=light?'🌙':'☀️';});
+$('closeModal').addEventListener('click',()=>$('modalBackdrop').classList.remove('show'));$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))$('modalBackdrop').classList.remove('show');});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modalBackdrop').classList.remove('show');if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runQuery();}});
 if(localStorage.getItem(THEME)==='light'){document.documentElement.classList.add('light');$('themeBtn').textContent='🌙';}
 buildPractice();buildGuide();renderMCQ();loadHistory();
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false;});
-$('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true;});
-window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;status('App install হয়েছে!','ok');});
-if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false;});$('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true;});window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;status('App install হয়েছে!','ok');});
+if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 init();
 </script>
-</body>
-</html>
+</body></html>
